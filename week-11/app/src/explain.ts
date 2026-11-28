@@ -17,19 +17,19 @@ export const SYSTEM_INSTRUCTION =
 const REASONS: AvailabilityReason[] = [
   'available', 'invalid_time', 'past_time', 'too_long', 'room_blocked', 'overlap',
 ];
+const REASON_TEXT: Record<AvailabilityReason, string> = {
+  available: 'the requested slot passed the booking checks',
+  invalid_time: 'the requested time range is invalid',
+  past_time: 'the requested start time is not in the future',
+  too_long: 'the requested duration exceeds 120 minutes',
+  room_blocked: 'the room is blocked',
+  overlap: 'the requested time overlaps an existing booking',
+};
 
 function fallback(input: Partial<ExplanationInput>): ExplanationOutput {
   const status = input.isAvailable === true ? 'Available' : 'Unavailable';
-  const reasonText: Record<AvailabilityReason, string> = {
-    available: 'the requested slot passed the booking checks',
-    invalid_time: 'the requested time range is invalid',
-    past_time: 'the requested start time is not in the future',
-    too_long: 'the requested duration exceeds 120 minutes',
-    room_blocked: 'the room is blocked',
-    overlap: 'the requested time overlaps an existing booking',
-  };
   const detail = input.reasonCode && REASONS.includes(input.reasonCode)
-    ? reasonText[input.reasonCode]
+    ? REASON_TEXT[input.reasonCode]
     : 'the availability explanation could not be generated';
   const label = typeof input.roomLabel === 'string' && input.roomLabel.trim().length > 0
     ? ` for ${input.roomLabel.trim().slice(0, 60)}` : '';
@@ -58,20 +58,14 @@ function validOutput(output: ExplanationOutput, input: ExplanationInput): boolea
   const status = /^(Available|Unavailable)\b/i.exec(text)?.[1].toLowerCase();
   if (!status || (status === 'available') !== input.isAvailable) return false;
   const times = text.match(/\b(?:[01]?\d|2[0-3]):[0-5]\d\b|\b24:00\b/g) ?? [];
-  return times.every(time => time === input.start || time === input.end);
+  if (!times.every(time => time === input.start || time === input.end)) return false;
+  const expected = `${input.isAvailable ? 'Available' : 'Unavailable'} for ${input.roomLabel.trim()} (${input.start}–${input.end}): ${REASON_TEXT[input.reasonCode]}.`;
+  return text === expected;
 }
 
 export async function mockAdapter(input: ExplanationInput): Promise<ExplanationOutput> {
-  const detail: Record<AvailabilityReason, string> = {
-    available: 'the requested slot passed the booking checks',
-    invalid_time: 'the requested time range is invalid',
-    past_time: 'the requested start time is not in the future',
-    too_long: 'the requested duration exceeds 120 minutes',
-    room_blocked: 'the room is blocked',
-    overlap: 'the requested time overlaps an existing booking',
-  };
   const status = input.isAvailable ? 'Available' : 'Unavailable';
-  return { explanation: `${status} for ${input.roomLabel.trim()} (${input.start}–${input.end}): ${detail[input.reasonCode]}.` };
+  return { explanation: `${status} for ${input.roomLabel.trim()} (${input.start}–${input.end}): ${REASON_TEXT[input.reasonCode]}.` };
 }
 
 export async function explainAvailability(
