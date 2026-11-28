@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { canBook } from './booking';
+import { availabilityReason, canBook } from './booking';
+import { explainAvailability, failingMockAdapter, mockAdapter, type ExplanationOutput } from './explain';
 
 // Starter for students with no Week 06 project. The availability decision lives INSIDE this
 // component on purpose: Task 1 of Practice #07 is to extract it into src/booking.ts as
@@ -28,6 +29,8 @@ export default function App() {
   const [endOfDay, setEndOfDay] = useState(false);
   const [result, setResult] = useState<boolean | null>(null);
   const [error, setError] = useState('');
+  const [explanation, setExplanation] = useState<ExplanationOutput | null>(null);
+  const [explaining, setExplaining] = useState(false);
 
   const room = ROOMS.find(r => r.id === roomId)!;
 
@@ -53,6 +56,29 @@ export default function App() {
   function clearFeedback() {
     setResult(null);
     setError('');
+    setExplanation(null);
+  }
+
+  async function explain(simulateFailure = false) {
+    if (!start || !now || (!end && !endOfDay)) {
+      setError('Fill in the current time, the start and the end.');
+      setExplanation(null);
+      return;
+    }
+    const request = {
+      start: toMinutes(start), end: endOfDay ? 1440 : toMinutes(end), now: toMinutes(now),
+      blocked, bookings: room.bookings,
+    };
+    const isAvailable = canBook(request);
+    const reasonCode = availabilityReason(request);
+    setResult(isAvailable);
+    setError('');
+    setExplaining(true);
+    const input = { roomLabel: room.name, start, end: endOfDay ? '24:00' : end, isAvailable, reasonCode };
+    const adapter = simulateFailure ? failingMockAdapter : mockAdapter;
+    const output = await explainAvailability(input, adapter, 800);
+    setExplanation(output);
+    setExplaining(false);
   }
 
   function reportMissingInput() {
@@ -78,9 +104,20 @@ export default function App() {
       </div>
       <button type="submit">Check availability</button>
       </form>
+      <div className="explanation-actions">
+        <button type="button" onClick={() => { void explain(); }}>Explain availability</button>
+        <button type="button" className="secondary" onClick={() => { void explain(true); }}>Simulate model failure (demo)</button>
+      </div>
       {error && <p className="error">{error}</p>}
       {result !== null && (
         <p className={`result ${result ? 'available' : 'unavailable'}`}>{result ? 'Available' : 'Unavailable'}</p>
+      )}
+      {explaining && <p role="status">Preparing explanation…</p>}
+      {explanation && (
+        <section className="generated-explanation" aria-live="polite">
+          <strong>Generated explanation (mock, not a booking decision)</strong>
+          <p>{explanation.explanation}</p>
+        </section>
       )}
       <h2>Existing bookings</h2>
       <ul>{room.bookings.length ? room.bookings.map((b, i) => <li key={i}>{fmt(b.start)}–{fmt(b.end)}</li>) : <li>none</li>}</ul>
