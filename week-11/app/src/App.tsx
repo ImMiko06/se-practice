@@ -30,6 +30,7 @@ export default function App() {
   const [result, setResult] = useState<boolean | null>(null);
   const [error, setError] = useState('');
   const [explanation, setExplanation] = useState<ExplanationOutput | null>(null);
+  const [showingFallback, setShowingFallback] = useState(false);
   const [explaining, setExplaining] = useState(false);
 
   const room = ROOMS.find(r => r.id === roomId)!;
@@ -57,6 +58,7 @@ export default function App() {
     setResult(null);
     setError('');
     setExplanation(null);
+    setShowingFallback(false);
   }
 
   async function explain(simulateFailure = false) {
@@ -78,6 +80,7 @@ export default function App() {
     const adapter = simulateFailure ? failingMockAdapter : mockAdapter;
     const output = await explainAvailability(input, adapter, 800);
     setExplanation(output);
+    setShowingFallback(simulateFailure);
     setExplaining(false);
   }
 
@@ -115,7 +118,7 @@ export default function App() {
       {explaining && <p role="status">Preparing explanation…</p>}
       {explanation && (
         <section className="generated-explanation" aria-live="polite">
-          <strong>Generated explanation (mock, not a booking decision)</strong>
+          <strong>{showingFallback ? 'Generated fallback explanation (mock failure, not a booking decision)' : 'Generated explanation (mock, not a booking decision)'}</strong>
           <p>{explanation.explanation}</p>
         </section>
       )}
