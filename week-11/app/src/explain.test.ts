@@ -63,4 +63,15 @@ describe('explanation contract', () => {
     expect((await explainAvailability(base, ambiguous)).explanation).toContain('11:00–12:00');
     expect((await explainAvailability(base, inventedTime)).explanation).toContain('11:00–12:00');
   });
+  it('V1 F2: rejects extra unsupported booking details', async () => {
+    const invented = async () => ({ explanation: 'Available for Room A-101: your booking includes free parking for four guests.' });
+    expect((await explainAvailability(base, invented)).explanation).toBe(
+      'Available for Room A-101 (11:00–12:00): the requested slot passed the booking checks.',
+    );
+  });
+  it('V2 F2: invalid reason/result pairs use a neutral consistent fallback', async () => {
+    const inconsistent = { ...base, reasonCode: 'overlap' as const };
+    const result = await explainAvailability(inconsistent, mockAdapter);
+    expect(result.explanation).toBe('Available: the supplied explanation data did not pass validation.');
+  });
 });
