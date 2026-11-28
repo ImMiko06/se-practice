@@ -28,9 +28,12 @@ const REASON_TEXT: Record<AvailabilityReason, string> = {
 
 function fallback(input: Partial<ExplanationInput>): ExplanationOutput {
   const status = input.isAvailable === true ? 'Available' : 'Unavailable';
-  const detail = input.reasonCode && REASONS.includes(input.reasonCode)
-    ? REASON_TEXT[input.reasonCode]
-    : 'the availability explanation could not be generated';
+  const validPair = typeof input.isAvailable === 'boolean'
+    && input.reasonCode !== undefined && REASONS.includes(input.reasonCode)
+    && (input.isAvailable === (input.reasonCode === 'available'));
+  const detail = validPair
+    ? REASON_TEXT[input.reasonCode!]
+    : 'the supplied explanation data did not pass validation';
   const label = typeof input.roomLabel === 'string' && input.roomLabel.trim().length > 0
     ? ` for ${input.roomLabel.trim().slice(0, 60)}` : '';
   const times = typeof input.start === 'string' && typeof input.end === 'string'

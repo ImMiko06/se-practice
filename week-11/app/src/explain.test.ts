@@ -72,6 +72,6 @@ describe('explanation contract', () => {
   it('V2 F2: invalid reason/result pairs use a neutral consistent fallback', async () => {
     const inconsistent = { ...base, reasonCode: 'overlap' as const };
     const result = await explainAvailability(inconsistent, mockAdapter);
-    expect(result.explanation).toBe('Available: the supplied explanation data did not pass validation.');
+    expect(result.explanation).toBe('Available for Room A-101 (11:00–12:00): the supplied explanation data did not pass validation.');
   });
 });
