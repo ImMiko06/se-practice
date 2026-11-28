@@ -283,7 +283,7 @@ The mock feature works in the tested UI and all 32 tests pass. The separate fres
 
 ## 9. Checks I am keeping as FAIL or ERROR
 
-The latest checker run reported **23 PASS, 4 FAIL, 0 ERROR**. The failures are listed below. The validator has not yet been run.
+The latest checker run reported **23 PASS, 4 FAIL, 0 ERROR**. The validator then passed **15/15** shape checks; it reruns the checker and compares the declared counts. The remaining checker failures are listed below.
 
 | Check | Why it stays |
 | --- | --- |
@@ -294,6 +294,7 @@ The latest checker run reported **23 PASS, 4 FAIL, 0 ERROR**. The failures are l
 ## 10. Reflection
 
 **Student action required:** write 80–150 words in your own words. Mention what Codex generated, what you personally verified, what you changed, at least one finding ID (V1 or V2), and one test ID (E1–E9). This section is intentionally left unfinished rather than claiming an AI-written reflection as the student's own.
+
 
 
 
