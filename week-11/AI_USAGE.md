@@ -1,7 +1,7 @@
 # AI Usage Disclosure — Week 11
 
 Required by the course academic policy (Generative AI use level **D — AI-integrated**).
-This disclosure records the actual assistance used. The student remains responsible for checking and explaining the submitted work.
+This disclosure records the actual assistance used. The student remains responsible for checking and explaining the submitted work. This report is an AI-written draft; first-person descriptions must be corrected if they do not match what the student personally did.
 
 | Tool | Exact model / plan | Used for | Which files it touched |
 | --- | --- | --- | --- |
@@ -19,9 +19,9 @@ This disclosure records the actual assistance used. The student remains responsi
 
 **I used another assistant as well:** no.
 
-**Every terminal output in lab-report.md was pasted from a real run, unedited:** no — final test output is a real run, but section 6.2 is explicitly not a pasted transcript and the diffs in §8 are summaries, not raw `git diff` output.
+**Every terminal output in lab-report.md was pasted from a real run, unedited:** yes — §2.2, §6.2 (replayed from commit `785edc9`) and §8.3 are actual run output. The diff excerpts in §8 are labeled summaries, not terminal output.
 
-**I can explain how explainAvailability handles a timeout and a contradicting answer, without the assistant:** student confirmation required.
+**I can explain how explainAvailability handles a timeout and a contradicting answer, without the assistant:** no — student must confirm after reviewing the code.
 
 **Anything accepted from AI without fully understanding it:** `explain.ts`, especially strict output validation and reason/status pair checking, must be reviewed and understood by the student.
 

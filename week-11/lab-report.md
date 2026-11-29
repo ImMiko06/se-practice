@@ -4,6 +4,8 @@
 **Group:** not provided
 **Date:** 2026-11-29
 
+> AI-assisted draft: descriptions of actions and verifications below were written by Codex. The student must review them, correct anything they did not personally do, and provide the required reflection.
+
 ---
 
 ## 1. Setup
@@ -226,9 +228,9 @@ Inspection of the feature code, tests, repository instructions and stated accept
 
 | ID | Finding (short) | Category | Severity | File | How I verified it | Label | Found by |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| V1 | Output validation initially allowed unsupported parking/guest details. | correctness | medium | `app/src/explain.ts` | Historical V1 test failed before exact-template validation; rerun passed after fix. | confirmed | me |
-| V2 | Mismatched status and reason could produce a contradictory fallback. | correctness | medium | `app/src/explain.ts` | Historical V2 test demonstrated Available plus overlap; corrected output is asserted by V2. | confirmed | me |
-| V3 | Concern that room text could inject markup or instructions. | security | low | `app/src/App.tsx`, `app/src/explain.ts` | React renders text; UI room labels are fixed constants, and source has no provider call. | unsupported | me |
+| V1 | Output validation initially allowed unsupported parking/guest details. | correctness | medium | `app/src/explain.ts` | Codex replayed the historical failing assertion and inspected the final validator; student confirmation remains needed. | confirmed | me |
+| V2 | Mismatched status and reason could produce a contradictory fallback. | correctness | medium | `app/src/explain.ts` | Codex inspected the historical V2 assertion and final fallback; student confirmation remains needed. | confirmed | me |
+| V3 | Concern that room text could inject markup or instructions. | security | low | `app/src/App.tsx`, `app/src/explain.ts` | Codex inspected React text rendering, fixed UI labels, and the mock-only source; student confirmation remains needed. | unsupported | me |
 
 ### 7.4 My own inspection, and the linter
 
