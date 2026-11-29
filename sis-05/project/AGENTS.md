@@ -1,38 +1,51 @@
 # AGENTS.md — Smart Campus Room Availability Checker
 
-Instructions for any coding agent working in this project. Read this file before you change
-anything, and follow it over any general habit of yours.
+Read this file before changing the project. Follow the approved task and preserve the acceptance
+contract. Use fictional room data only; this demo has no campus-system connection.
 
-## Project
+## Purpose
 
-A React + TypeScript page (Vite) that tells a student whether a campus room is free for a
-requested time. The booking rule lives in `src/booking.ts` (`canBook`); the page is `src/App.tsx`;
-the tests are in `src/booking.test.ts`.
+This React and TypeScript application demonstrates local room-availability decisions and safe,
+deterministic explanations for those decisions.
 
-Use one fictional room and fictional bookings only; do not use real portal data.
+## Architecture
 
-## Acceptance contract
+- `src/App.tsx`: React page, inputs, feedback, and presentation.
+- `src/booking.ts`: deterministic booking validation and reason codes.
+- `src/explain.ts`: validates adapter output, enforces a timeout, and returns a fallback.
+- `src/booking.test.ts` and `src/explain.test.ts`: Vitest behavior tests.
+- `src/main.tsx`, `index.html`: application entry points.
 
-- AC1 Reject start ≥ end and requests in the past.
-- AC2 Enforce the maximum allowed duration (120 minutes).
-- AC3 Reject a blocked room.
-- AC4 Reject overlaps; allow bookings that only touch at endpoints.
-- AC5 Return Available / Unavailable without changing booking data.
-- AC6 Preserve clear UI feedback on desktop and mobile.
+## Setup
 
-## Commands
+Requires Node.js 18+ and npm. From the project directory, run `npm ci` using the committed lock
+file. Start the local app with `npm run dev` and use the URL Vite prints.
 
-- Install: `npm install`
-- Dev server: `npm run dev`
-- Tests: `npm test`
-- Build: `npm run build`
+## Safe commands
 
-## You may
+- Install locked dependencies: `npm ci`
+- Test: `npm test`
+- Build and type-check: `npm run build`
+- Run locally: `npm run dev`
+- Lint: not configured; do not claim or run a lint command.
 
-- Edit only files needed for the approved task; do not change acceptance criteria or tests to hide failures.
-- Do not add packages, login, a database, credentials, secrets, or real personal data.
+## Coding conventions
 
-## Before you finish
+- Keep booking decisions deterministic and separate from explanatory text.
+- Keep TypeScript types explicit and prefer small focused changes.
+- Use only fictional sample data; do not add production integrations.
+- Do not weaken tests or acceptance behavior to make a check pass.
 
-- Make sure the page still loads.
-- Never deploy to an external service. Report test and build results for human review before acceptance.
+## Test expectations
+
+Run `npm test` and `npm run build` after code changes. Report failures as they occur. Review the
+diff and describe any UI behavior that the automated suite does not cover.
+
+## Forbidden actions
+
+- Never commit secrets, credentials, tokens, or real personal data.
+- Never deploy to production or an external service.
+- Never run destructive commands (including recursive deletes or resets) without explicit human
+  approval and a verified target.
+- Never add, remove, or upgrade dependencies without human review and approval.
+- Never change acceptance criteria or tests to hide a regression.
