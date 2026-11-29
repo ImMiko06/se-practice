@@ -74,4 +74,10 @@ describe('explanation contract', () => {
     const result = await explainAvailability(inconsistent, mockAdapter);
     expect(result.explanation).toBe('Available for Room A-101 (11:00–12:00): the supplied explanation data did not pass validation.');
   });
+  it('R2: malformed oversized times are not echoed in the fallback', async () => {
+    const input = { ...base, start: 'X'.repeat(5000) };
+    const result = await explainAvailability(input, mockAdapter);
+    expect(result.explanation.length).toBeLessThanOrEqual(280);
+    expect(result.explanation).not.toContain('X'.repeat(100));
+  });
 });
