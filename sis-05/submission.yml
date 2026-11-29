@@ -1,0 +1,50 @@
+schema: 1
+assignment: "sis-05"
+
+student:
+  name: "Yelemes Meyirzhan"
+  student_id: "24B031740"
+  group: "Monday 16:00-19:00"
+  github: "ImMiko06"
+
+assistant:
+  tool: "ChatGPT in Codex desktop"
+  model: "GPT-6 (Codex)"
+
+project:
+  name: "Smart Campus Room Availability Checker"
+  language: "TypeScript"
+  origin: "smart-campus"
+  baseline_commit: "0b6dea0"
+
+counts:
+  findings: 5
+  risks: 5
+  risks_confirmed: 5
+  exchanges: 3
+
+decision:
+  pattern: "not-warranted"
+  level: 2
+  top_two: [R1, R3]
+  mitigated: [R2, R1]
+  release: "conditional"
+
+checker:
+  pass: 23
+  fail: 0
+  error: 0
+  commit: "97e562b"
+  known_fails: []
+
+review_findings:
+  - "R1: project/src/App.tsx retained stale result when room or blocked state changed."
+  - "R2: project/src/explain.ts echoed malformed oversized time input in fallback."
+  - "R3: project/package-lock.json audit reported six advisories including critical and high."
+
+honesty:
+  baseline_unchanged: "yes"
+  review_was_read_only: "no"
+  runs_unedited: "no"
+  no_secrets_or_personal_data: "no"
+  ai_usage_disclosed: "yes"
