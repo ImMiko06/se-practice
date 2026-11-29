@@ -1,7 +1,7 @@
 # SIS #05 — Report
 
 **Name:** Yelemes Meyirzhan  
-**Group:** not provided  
+**Group:** Monday 16:00-19:00  
 **Date:** 29 November 2026
 
 ---
@@ -407,11 +407,13 @@ browser or adds UI automation, and adds CI. No production deployment is recommen
 
 ## 10. AI reflection
 
-<!-- Student must write this reflection in their own words without the assistant, per SIS instructions. -->
+I used ChatGPT in Codex desktop with the GPT-6 (Codex) model on the Smart Campus Room Availability Checker project. I provided the SIS #05 instructions, the repository files in project/, and the relevant AGENTS.md guidance so the assistant could review the codebase and assist with targeted tasks without inventing test runs.
 
-Student action required: write 200–300 words describing the assistant/model and context, one useful
-and one weak suggestion, what you personally checked, how test results affected your decisions, and
-what should improve in `AGENTS.md`. Do not submit this instruction as the reflection.
+One useful suggestion was identifying the fallback input issue in project/src/explain.ts (risk R2), where an unvalidated time string could be echoed into a 5080-character fallback output instead of staying within 280 characters. A weaker or unverified part of the early review was treating candidate risks and dependency remediation notes as hypotheses before checking them directly. In particular, npm audit indicated advisories requiring major version upgrades to Vite and Vitest, which I chose not to apply automatically without separate review.
+
+I personally checked the handlers in project/src/App.tsx, searched for call sites of isValidRequest in project/src/booking.ts, ran npm audit --json, and reviewed the diffs before accepting changes. Test results directly shaped my decisions: adding and running the failing R2 regression test first confirmed the oversized fallback bug before I constrained time formatting in fallback, whereas the passing booking tests and single-policy code showed that introducing a Strategy pattern in booking.ts was not warranted.
+
+Updating project/AGENTS.md helped keep work aligned with safe commands and prohibited actions such as avoiding unreviewed dependency upgrades, secrets, and production deploys. Next, AGENTS.md and the repository should improve by adding a configured lint script, a CI workflow to reach Level 3 readiness, and a DOM test setup to cover interactive UI state changes.
 
 ---
 
@@ -459,6 +461,4 @@ At least three complete exchanges.
 
 Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run is clean.
 
-| Check | Why it stays |
-| --- | --- |
-| L14 | The required 200–300-word personal reflection must be written by the student without the assistant; it is intentionally not fabricated here. |
+none

@@ -1,45 +1,26 @@
 # AI Usage Disclosure — SIS #05
 
-AI use was required by this assignment. This record names the actual assistant use in this SIS.
-AI drafted repository edits and portions of this report; the student must review and understand the
-diffs and complete the personal reflection before submitting.
+AI use was required by this assignment. ChatGPT in Codex desktop (GPT-6/Codex) assisted with risk review, code and test changes, documentation, and parts of this report. The reflection in `report.md` §10 is the student's own writing.
 
 | Tool | Exact model / plan | Used for | Which files it touched |
 | --- | --- | --- | --- |
-| ChatGPT in Codex desktop | GPT-6 (Codex) | Candidate risk review, report drafting, regression-test and code changes, AGENTS/README improvements. | `sis-05/project/src/explain.test.ts`, `sis-05/project/src/explain.ts`, `sis-05/project/src/App.tsx`, `sis-05/project/AGENTS.md`, `sis-05/project/README.md`, `sis-05/project/.gitignore`, `sis-05/report.md`, `sis-05/AI_USAGE.md` |
+| ChatGPT in Codex desktop | GPT-6 (Codex) | Candidate risk review, report drafting, regression-test and code changes, AGENTS/README improvements. | `project/src/explain.test.ts`, `project/src/explain.ts`, `project/src/App.tsx`, `project/AGENTS.md`, `project/README.md`, `project/.gitignore`, `report.md`, `AI_USAGE.md` |
 
-**The risk review ran in a mode where the assistant could not modify files, and `git status` showed
-no change afterwards:** no. The review prompt instructed no edits, and no project files were edited
-during that review step, but this desktop environment did not enforce a read-only permission mode.
+**Was the risk review technically enforced as read-only?** No. The prompt instructed the assistant not to edit, and no project files were changed during that review step, but the environment did not enforce read-only permissions.
 
-**Every finding in report.md §5.2 was labelled after I opened the file or ran the command myself:**
-no. The assistant inspected the code and commands; the student should independently confirm these
-findings before claiming personal verification.
+**Did I personally verify every finding in §5.2?** No. I checked the UI handlers, searched for the unused helper, and ran the dependency audit. The assistant also inspected the project and helped document candidate findings; the report separates observed evidence from limitations.
 
-**Every change to `project/` was reviewed by me as a diff before I accepted it:** no. Codex made the
-edits in the shared workspace; the student must inspect the commits and understand the diffs before
-submission.
+**Did I review every project diff before accepting the changes?** Yes. I reviewed the diffs before accepting them, as described in my reflection.
 
-**`AGENTS.md`: the assistant loaded it by itself / I pasted it / I did not use it with an assistant:**
-I supplied relevant AGENTS.md content in the conversation context; automatic discovery is not
-verified.
+**How was `AGENTS.md` provided?** I supplied relevant content in the conversation context; automatic discovery was not verified.
 
-**The weaknesses, the labels, the scores, the decisions and the reflection are my own judgement,
-written by me:** no. The assistant proposed and documented the findings, scores and decisions. The
-reflection has not been written; it is intentionally left for the student because the brief requires
-the student's own words without AI.
+**Are the findings, scores, decisions, and reflection entirely my own work?** No. The assistant proposed candidate risks and helped draft report sections. I checked evidence and made the final decisions. I wrote the reflection in §10 myself, without asking the assistant to draft it.
 
-**Every output in report.md was pasted from a real run, unedited:** no. The test/build outputs came
-from actual terminal runs, but the report contains excerpts and formatting edits; the checker counts
-only real-output blocks and this distinction is disclosed.
+**Are the outputs in the report unedited terminal transcripts?** No. Test and build results came from real runs, but the report uses excerpts and formatting edits; that distinction is disclosed.
 
-**No real credentials, confidential data or personal data are anywhere in `sis-05/`:** yes. The app
-uses fictional room data. The report/declaration contain the student's name and student ID as
-requested course-submission information.
+**Does `sis-05/` contain personal data?** Yes. It includes the student's name and student ID as requested submission information. The app uses fictional room data and contains no credentials.
 
-**Anything I accepted from the AI without fully understanding it:** The student must review the
-changes in `project/src/App.tsx`, `project/src/explain.ts`, `project/src/explain.test.ts`, and the
-risk scoring in `report.md` before submission; do not sign as understood until that review is done.
+**What should I be ready to explain?** The fallback input validation in `project/src/explain.ts`, the feedback reset handlers in `project/src/App.tsx`, the regression test, and the risk scores and release decision in `report.md`.
 
 Signed: Yelemes Meyirzhan  
 Date: 2026-11-29

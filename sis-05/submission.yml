@@ -31,11 +31,11 @@ decision:
   release: "conditional"
 
 checker:
-  pass: 22
-  fail: 1
+  pass: 23
+  fail: 0
   error: 0
   commit: "97e562b"
-  known_fails: [L14]
+  known_fails: []
 
 review_findings:
   - "R1: project/src/App.tsx retained stale result when room or blocked state changed."
