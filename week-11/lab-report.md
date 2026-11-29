@@ -295,14 +295,13 @@ The mock feature works in the tested UI and all 32 tests pass. The separate fres
 
 ## 9. Checks I am keeping as FAIL or ERROR
 
-The latest checker run reported **23 PASS, 3 FAIL, 0 ERROR**. The validator passed **15/15** shape checks and reruns the checker to compare declared counts.
+The latest checker run reports **25 PASS, 2 FAIL, 0 ERROR**. The submission validator passes 15/15 shape checks. The remaining checker failures are listed below.
 
 | Check | Why it stays |
 | --- | --- |
-| B2 | The checker found the local `app/node_modules/` directory. It is ignored by Git but remains on disk; cleanup was blocked. |
-| R2 | I did not retain the exact pre-fix feature-suite output, so I cannot paste the required real transcript. |
-| L6 | I did not run the three candidate instructions against identical inputs in fresh chats; there are no outputs to compare. |
+| L6 | I did not run the three candidate instructions against identical inputs in fresh chats; there are no real model outputs to compare. |
 | L12 | The required 80–150-word reflection must be written by the student in their own words; this report does not impersonate that reflection. |
+
 ## 10. Reflection
 
 **Student action required:** write 80–150 words in your own words. Mention what Codex generated, what you personally verified, what you changed, at least one finding ID (V1 or V2), and one test ID (E1–E9). This section is intentionally left unfinished rather than claiming an AI-written reflection as the student's own.
