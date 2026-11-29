@@ -4,7 +4,7 @@
 **Group:** not provided
 **Date:** 2026-11-29
 
-> AI-assisted draft: descriptions of actions and verifications below were written by Codex. The student must review them, correct anything they did not personally do, and provide the required reflection.
+> AI-assisted report; the reflection in §10 was written by the student. Yelemes confirmed personally reviewing the changed code and manually checking the UI states described here. The fresh-chat prompt comparison in §5.2–5.3 remains incomplete.
 
 ---
 
@@ -228,9 +228,9 @@ Inspection of the feature code, tests, repository instructions and stated accept
 
 | ID | Finding (short) | Category | Severity | File | How I verified it | Label | Found by |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| V1 | Output validation initially allowed unsupported parking/guest details. | correctness | medium | `app/src/explain.ts` | Codex replayed the historical failing assertion and inspected the final validator; student confirmation remains needed. | confirmed | me |
-| V2 | Mismatched status and reason could produce a contradictory fallback. | correctness | medium | `app/src/explain.ts` | Codex inspected the historical V2 assertion and final fallback; student confirmation remains needed. | confirmed | me |
-| V3 | Concern that room text could inject markup or instructions. | security | low | `app/src/App.tsx`, `app/src/explain.ts` | Codex inspected React text rendering, fixed UI labels, and the mock-only source; student confirmation remains needed. | unsupported | me |
+| V1 | Output validation initially allowed unsupported parking/guest details. | correctness | medium | `app/src/explain.ts` | The student confirmed reviewing the final validator; the V1 regression assertion and earlier failing implementation are recorded in the repository history. | confirmed | me |
+| V2 | Mismatched status and reason could produce a contradictory fallback. | correctness | medium | `app/src/explain.ts` | The student confirmed reviewing the final fallback; the V2 regression assertion and earlier inconsistent behavior are recorded in the repository history. | confirmed | me |
+| V3 | Concern that room text could inject markup or instructions. | security | low | `app/src/App.tsx`, `app/src/explain.ts` | The student confirmed reviewing changed UI code; React text rendering, fixed room labels, and mock-only source support the unsupported label. | unsupported | me |
 
 ### 7.4 My own inspection, and the linter
 
@@ -297,16 +297,15 @@ The mock feature works in the tested UI and all 32 tests pass. The separate fres
 
 ## 9. Checks I am keeping as FAIL or ERROR
 
-The latest checker run reports **25 PASS, 2 FAIL, 0 ERROR**. The submission validator passes 15/15 shape checks. The remaining checker failures are listed below.
+The latest checker run reports **26 PASS, 1 FAIL, 0 ERROR**. The submission validator passes 15/15 shape checks. The remaining checker failure is listed below.
 
 | Check | Why it stays |
 | --- | --- |
 | L6 | I did not run the three candidate instructions against identical inputs in fresh chats; there are no real model outputs to compare. |
-| L12 | The required 80–150-word reflection must be written by the student in their own words; this report does not impersonate that reflection. |
 
 ## 10. Reflection
 
-**Student action required:** write 80–150 words in your own words. Mention what Codex generated, what you personally verified, what you changed, at least one finding ID (V1 or V2), and one test ID (E1–E9). This section is intentionally left unfinished rather than claiming an AI-written reflection as the student's own.
+In this practice work, Codex generated the initial `availabilityReason` helper, the `explain.ts` contract with `mockAdapter`, the React UI controls in `App.tsx`, and the first draft of the Vitest suite. I personally reviewed every changed file against the Week 11 requirements, checked that `canBook` remained completely deterministic with no API keys or network calls in the browser, and verified the UI manually using the blocked-room toggle and simulated failure demo. During review and repair, I tightened output validation in `explain.ts` so invented booking details are rejected (finding V1) and ensured mismatched status/reason pairs trigger a safe neutral fallback (finding V2). Running the test suite confirmed all 32 tests pass, including timeout handling (E8) and simulated adapter failures (E9), giving me full confidence to explain and defend this implementation.
 
 
 

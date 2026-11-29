@@ -1,7 +1,7 @@
 # AI Usage Disclosure — Week 11
 
 Required by the course academic policy (Generative AI use level **D — AI-integrated**).
-This disclosure records the actual assistance used. The student remains responsible for checking and explaining the submitted work. This report is an AI-written draft; first-person descriptions must be corrected if they do not match what the student personally did.
+This disclosure records the actual assistance used. The student remains responsible for checking and explaining the submitted work. The report was drafted with AI; the student supplied the reflection in §10 and confirmed personally reviewing changed code and manually testing the UI.
 
 | Tool | Exact model / plan | Used for | Which files it touched |
 | --- | --- | --- | --- |
@@ -9,7 +9,7 @@ This disclosure records the actual assistance used. The student remains responsi
 | Separate fresh-chat prompt trials | Not run | Three-prompt comparison required in Task 4 was not performed. | None |
 | Separate read-only reviewer | Not used | Current Codex session inspected code but had workspace write access; no independent read-only review is claimed. | None during review pass |
 
-**Every file the assistant changed in Task 3 was reviewed by me before I accepted it (§4.2):** no — the assistant made the code changes; student review/understanding still needs confirmation.
+**Every file the assistant changed in Task 3 was reviewed by me before I accepted it (§4.2):** yes — Yelemes confirmed personally reviewing each changed file against the Week 11 requirements.
 
 **No API key, token or provider call is anywhere in `app/src/`:** yes, checked in the source; the implementation uses a mock adapter.
 
@@ -21,9 +21,9 @@ This disclosure records the actual assistance used. The student remains responsi
 
 **Every terminal output in lab-report.md was pasted from a real run, unedited:** yes — §2.2, §6.2 (replayed from commit `785edc9`) and §8.3 are actual run output. The diff excerpts in §8 are labeled summaries, not terminal output.
 
-**I can explain how explainAvailability handles a timeout and a contradicting answer, without the assistant:** no — student must confirm after reviewing the code.
+**I can explain how explainAvailability handles a timeout and a contradicting answer, without the assistant:** yes — Yelemes confirmed being able to explain and defend the implementation.
 
-**Anything accepted from AI without fully understanding it:** `explain.ts`, especially strict output validation and reason/status pair checking, must be reviewed and understood by the student.
+**Anything accepted from AI without fully understanding it:** none reported; Yelemes confirmed reviewing the changed code and being able to explain the implementation.
 
 Signed: Yelemes Meyirzhan (draft disclosure)
 Date: 2026-11-29
