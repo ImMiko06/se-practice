@@ -95,7 +95,7 @@ export default function App() {
       <form onSubmit={event => { event.preventDefault(); check(); }} onInvalidCapture={reportMissingInput}>
       <div className="row">
         <label>Room
-          <select value={roomId} onChange={e => setRoomId(e.target.value)}>
+          <select value={roomId} onChange={e => { setRoomId(e.target.value); clearFeedback(); }}>
             {ROOMS.map(r => <option key={r.id} value={r.id}>{r.name}</option>)}
           </select>
         </label>
@@ -103,7 +103,7 @@ export default function App() {
         <label>Start<input type="time" required value={start} onChange={e => { setStart(e.target.value); clearFeedback(); }} /></label>
         <label>End<input type="time" required={!endOfDay} value={end} disabled={endOfDay} onChange={e => { setEnd(e.target.value); clearFeedback(); }} /></label>
         <label className="inline"><input type="checkbox" checked={endOfDay} onChange={e => { setEndOfDay(e.target.checked); clearFeedback(); }} /> Ends at 24:00</label>
-        <label className="inline"><input type="checkbox" checked={blocked} onChange={e => setBlocked(e.target.checked)} /> Room blocked</label>
+        <label className="inline"><input type="checkbox" checked={blocked} onChange={e => { setBlocked(e.target.checked); clearFeedback(); }} /> Room blocked</label>
       </div>
       <button type="submit">Check availability</button>
       </form>
