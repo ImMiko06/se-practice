@@ -36,8 +36,9 @@ function fallback(input: Partial<ExplanationInput>): ExplanationOutput {
     : 'the supplied explanation data did not pass validation';
   const label = typeof input.roomLabel === 'string' && input.roomLabel.trim().length > 0
     ? ` for ${input.roomLabel.trim().slice(0, 60)}` : '';
-  const times = typeof input.start === 'string' && typeof input.end === 'string'
-    ? ` (${input.start}–${input.end})` : '';
+  const safeStart = typeof input.start === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(input.start);
+  const safeEnd = typeof input.end === 'string' && /^(?:([01]\d|2[0-3]):[0-5]\d|24:00)$/.test(input.end);
+  const times = safeStart && safeEnd ? ` (${input.start}–${input.end})` : '';
   return { explanation: `${status}${label}${times}: ${detail}.` };
 }
 
