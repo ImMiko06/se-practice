@@ -397,7 +397,7 @@ be treated cautiously. The app contains fictional static data and is not product
 R2’s regression test failed before the change at 5080 characters and now passes; the complete Vitest
 suite passes 33/33 and the production build succeeds. R1’s two input handlers now clear stale feedback,
 but the project has no DOM test harness and no manual browser verification is claimed, so that evidence
-is weaker. Readiness reaches Level 3 by the worksheet’s 80% rule (3/4 rows), though CI is absent.
+is weaker. Readiness remains Level 2: 3 of 4 Level 3 rows is 75%, below the 80% threshold; CI is absent.
 R3 remains confirmed at score 6 because npm audit reports two critical and one high advisory among
 six total, and remediation indicates major toolchain updates. R5 also records missing CI and lint
 automation. Keep release conditional until a human reviews the dependency advisories, checks R1 in a
