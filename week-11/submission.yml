@@ -39,11 +39,11 @@ decision:
   demo_ready: yes
 
 checker:
-  pass: 25
-  fail: 2
+  pass: 26
+  fail: 1
   error: 0
-  commit: "4eb976d"
-  known_fails: [L6, L12]
+  commit: "72e89a1"
+  known_fails: [L6]
 
 review_findings:
   - "V1: F2 output validator initially accepted invented booking details; regression test demonstrates the defect."
@@ -51,7 +51,7 @@ review_findings:
   - "V3: App.tsx room labels are fixed text and React renders text safely; injection concern unsupported."
 
 honesty:
-  changes_reviewed_by_me: no
+  changes_reviewed_by_me: yes
   no_key_in_browser: yes
   review_was_read_only: no
   outputs_unedited: yes
