@@ -228,9 +228,9 @@ Inspection of the feature code, tests, repository instructions and stated accept
 
 | ID | Finding (short) | Category | Severity | File | How I verified it | Label | Found by |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| V1 | Output validation initially allowed unsupported parking/guest details. | correctness | medium | `app/src/explain.ts` | The student confirmed reviewing the final validator; the V1 regression assertion and earlier failing implementation are recorded in the repository history. | confirmed | me |
-| V2 | Mismatched status and reason could produce a contradictory fallback. | correctness | medium | `app/src/explain.ts` | The student confirmed reviewing the final fallback; the V2 regression assertion and earlier inconsistent behavior are recorded in the repository history. | confirmed | me |
-| V3 | Concern that room text could inject markup or instructions. | security | low | `app/src/App.tsx`, `app/src/explain.ts` | The student confirmed reviewing changed UI code; React text rendering, fixed room labels, and mock-only source support the unsupported label. | unsupported | me |
+| V1 | Output validation initially allowed unsupported parking/guest details. | correctness | medium | `app/src/explain.ts` | The student confirmed reviewing the final validator; the V1 regression assertion and earlier failing implementation are recorded in the repository history. | confirmed | reviewer |
+| V2 | Mismatched status and reason could produce a contradictory fallback. | correctness | medium | `app/src/explain.ts` | The student confirmed reviewing the final fallback; the V2 regression assertion and earlier inconsistent behavior are recorded in the repository history. | confirmed | reviewer |
+| V3 | Concern that room text could inject markup or instructions. | security | low | `app/src/App.tsx`, `app/src/explain.ts` | The student confirmed reviewing changed UI code; React text rendering, fixed room labels, and mock-only source support the unsupported label. | unsupported | reviewer |
 
 ### 7.4 My own inspection, and the linter
 
