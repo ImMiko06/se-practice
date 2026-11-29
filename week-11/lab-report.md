@@ -181,7 +181,19 @@ A was used as the implementation's `SYSTEM_INSTRUCTION` because its wording dire
 
 ### 6.2 The run after the feature
 
-The real feature run before the review regression fixes was 30 passing tests: the original 20 plus 10 new cases at that point. I did not preserve its full console output, so I cannot paste it verbatim. The current committed test file has 12 explanation tests; the final 32-test run is pasted in §8.3. This is an evidence gap: the checker may not accept this section as a transcript.
+I replayed the feature commit `785edc9` in a temporary directory with the already installed dependencies. It contains the feature before the later two regression fixes. This is the real output captured during that replay:
+
+```text
+ RUN  v2.1.9 C:/Users/Acer Nitro V15/AppData/Local/Temp/week11-prefix-7a4bee0811c34e78bc1953b77431c52f/week-11/app
+
+ ✓ src/booking.test.ts (20 tests) 18ms
+ ✓ src/explain.test.ts (10 tests) 27ms
+
+ Test Files  2 passed (2)
+      Tests  30 passed (30)
+   Start at  05:26:30
+   Duration  1.22s (transform 126ms, setup 0ms, collect 297ms, tests 45ms, environment 1ms, prepare 355ms)
+```
 
 ### 6.3 Screenshots
 
@@ -283,7 +295,7 @@ The mock feature works in the tested UI and all 32 tests pass. The separate fres
 
 ## 9. Checks I am keeping as FAIL or ERROR
 
-The latest checker run reported **23 PASS, 4 FAIL, 0 ERROR**. The validator then passed **15/15** shape checks; it reruns the checker and compares the declared counts. The remaining checker failures are listed below.
+The latest checker run reported **23 PASS, 3 FAIL, 0 ERROR**. The validator passed **15/15** shape checks and reruns the checker to compare declared counts.
 
 | Check | Why it stays |
 | --- | --- |
@@ -294,6 +306,7 @@ The latest checker run reported **23 PASS, 4 FAIL, 0 ERROR**. The validator then
 ## 10. Reflection
 
 **Student action required:** write 80–150 words in your own words. Mention what Codex generated, what you personally verified, what you changed, at least one finding ID (V1 or V2), and one test ID (E1–E9). This section is intentionally left unfinished rather than claiming an AI-written reflection as the student's own.
+
 
 
 
