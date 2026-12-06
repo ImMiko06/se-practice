@@ -1,49 +1,44 @@
-export type Interval = { start: number; end: number };
+import { hasValidTimeAndDuration, parseTime, type AvailabilityInput } from './validation';
 
-export type BookingRequest = {
-  start: number;
-  end: number;
-  now: number;
-  blocked: boolean;
-  bookings: Interval[];
+export type Booking = Readonly<{ id: string; start: number; end: number }>;
+
+export const BOOKINGS: readonly Booking[] = Object.freeze([
+  Object.freeze({ id: 'B1', start: 10 * 60, end: 11 * 60 }),
+  Object.freeze({ id: 'B2', start: 14 * 60, end: 15 * 60 }),
+]);
+
+export type ReasonCode = 'invalid_time' | 'past_time' | 'too_long' | 'room_blocked' | 'overlap' | 'available';
+export type AvailabilityReason = ReasonCode;
+export type AvailabilityResult = { isAvailable: boolean; reasonCode: ReasonCode; message: string };
+
+const messages: Record<ReasonCode, string> = {
+  invalid_time: 'Enter a valid start time and a positive whole-minute duration that ends by 24:00.',
+  past_time: 'Choose a start time later than now.',
+  too_long: 'A booking can last at most 120 minutes.',
+  room_blocked: 'Room A-101 is blocked.',
+  overlap: 'The requested time overlaps an existing booking.',
+  available: 'Room A-101 is available for the requested time.',
 };
 
-type BookingInput = {
-  start: number;
-  end: number;
-  now: number;
-  blocked: boolean;
-  bookings: { start: number; end: number }[];
-};
+export function checkAvailability(input: AvailabilityInput, bookings: readonly Booking[] = BOOKINGS): AvailabilityResult {
+  const start = parseTime(input.start);
+  const now = parseTime(input.now);
+  if (!hasValidTimeAndDuration(input) || start === null || now === null) {
+    return { isAvailable: false, reasonCode: 'invalid_time', message: messages.invalid_time };
+  }
+  if (start <= now) return { isAvailable: false, reasonCode: 'past_time', message: messages.past_time };
+  if (input.durationMinutes > 120) return { isAvailable: false, reasonCode: 'too_long', message: messages.too_long };
+  if (input.roomBlocked) return { isAvailable: false, reasonCode: 'room_blocked', message: messages.room_blocked };
 
-function isValidRequest({ start, end, now }: Pick<BookingInput, 'start' | 'end' | 'now'>): boolean {
-  return Number.isInteger(start) && Number.isInteger(end) && Number.isInteger(now)
-    && 0 <= start && start < end && end <= 1440 && start > now && end - start <= 120;
+  const end = start + input.durationMinutes;
+  const conflict = bookings.some(booking => start < booking.end && end > booking.start);
+  if (conflict) return { isAvailable: false, reasonCode: 'overlap', message: messages.overlap };
+  return { isAvailable: true, reasonCode: 'available', message: messages.available };
 }
 
-function hasOverlap(start: number, end: number, bookings: BookingInput['bookings']): boolean {
-  return bookings.some(booking => start < booking.end && end > booking.start);
-}
-
-export type AvailabilityReason =
-  | 'available'
-  | 'invalid_time'
-  | 'past_time'
-  | 'too_long'
-  | 'room_blocked'
-  | 'overlap';
-
-export function availabilityReason(request: BookingInput): AvailabilityReason {
-  const { start, end, now, blocked, bookings } = request;
-  if (!(Number.isInteger(start) && Number.isInteger(end) && Number.isInteger(now)
-    && 0 <= start && start < end && end <= 1440)) return 'invalid_time';
-  if (!(start > now)) return 'past_time';
-  if (end - start > 120) return 'too_long';
-  if (blocked) return 'room_blocked';
-  if (hasOverlap(start, end, bookings)) return 'overlap';
-  return 'available';
-}
-
-export function canBook(request: BookingInput): boolean {
-  return availabilityReason(request) === 'available';
+// Compatibility adapter used by the retained Week 11 explanation tests.
+export function availabilityReason(input: { start: number; end: number; now: number; blocked: boolean; bookings: readonly { start: number; end: number }[] }): ReasonCode {
+  const asTime = (value: number) => `${String(Math.floor(value / 60)).padStart(2, '0')}:${String(value % 60).padStart(2, '0')}`;
+  return checkAvailability({ start: asTime(input.start), durationMinutes: input.end - input.start,
+    roomBlocked: input.blocked, now: asTime(input.now) }, input.bookings.map((booking, index) => ({ ...booking, id: `B${index + 1}` }))).reasonCode;
 }
