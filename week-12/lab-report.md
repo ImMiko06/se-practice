@@ -16,7 +16,7 @@ grader find your answers by them. You can add rows to any table, but never remov
 | Starting point (`week-11`, `week-10`, `week-08` or `new`) | week-11 |
 | Baseline commit — Part 1, step 5 | 49a39fd |
 | Code-based stack (language, framework, test runner) | TypeScript, React, Vite, Vitest |
-| Low-code builder | Not selected or built yet |
+| Low-code builder | Google Sheets selected after the student confirmed access; no sheet/form was created yet. |
 | Assistant (tool) | ChatGPT in Codex desktop |
 | Its exact model (with its version, or `not displayed`) | GPT-6 (Codex) |
 | Where the code build ran (Bolt.new / my computer / Codespace) | my computer |
@@ -158,8 +158,8 @@ The CSS switches to a single-column form below 560px and the page uses a fluid h
 
 | | |
 | --- | --- |
-| Builder | None selected or configured in this work session. |
-| Plan (must be a free one: say so) | No plan selected; no builder account was used. |
+| Builder | Google Sheets (selected; no project configured). |
+| Plan (must be a free one: say so) | Free personal account access reported by the student; not opened or verified in this session. |
 | Built-in AI used (`no`, or `yes` and for what) | no |
 | Export (what is in `lowcode/`) | `lowcode/README.md` documents that no build/export exists. |
 
@@ -167,13 +167,13 @@ The CSS switches to a single-column form below 560px and the page uses a fluid h
 
 | | |
 | --- | --- |
-| Start-time control | Not built. |
-| Duration control | Not built. |
-| Room-status control | Not built. |
-| Current-time control | Not built. |
-| Bookings data (where B1 and B2 live) | Not built; B1/B2 only exist in the code-based build. |
+| Start-time control | Not configured; a time input is still required. |
+| Duration control | Not configured; a positive whole-minute input is still required. |
+| Room-status control | Not configured; blocked yes/no is still required. |
+| Current-time control | Not configured; it must be settable to 09:00 for shared tests. |
+| Bookings data (where B1 and B2 live) | Not configured; B1/B2 exist only in the code build. |
 | Availability workflow (the rules, in order) | Not configured. |
-| Expressions or scripts (paste each one) | None; no low-code builder was used. |
+| Expressions or scripts (paste each one) | None; no Google Sheet formulas or AppSheet expressions were created. |
 
 ### 5.3 What the builder cannot implement
 
@@ -182,11 +182,11 @@ One row per requirement it could not meet, and what you did instead. If it met t
 
 | Requirement | What I did instead |
 | --- | --- |
-| Low-code build not created | No substitute was made; this remains an uncompleted required implementation. |
+| No form or formula workflow was created in Google Sheets | No substitute was made; the second implementation remains unfinished and its unsupported features were not assessed. |
 
 ### 5.4 Incomplete, mocked or simulated
 
-There is no low-code app, so all low-code controls, workflow, tests, security results and screenshot are not run. None are simulated or counted as PASS.
+There is no low-code app, so all controls, workflow, tests, security results and screenshots are not run. None are simulated or counted as PASS.
 
 ---
 
@@ -282,7 +282,7 @@ implementation + debugging from §7.1, in minutes.
 | Customization | TypeScript source can be directly changed | No artifact to assess | Code changes are visible in `app/src`; no builder workflow. |
 | Security controls | Static checks found no HTML injection sink; npm audit has six advisories; runtime DAST not run. | Not assessed | `npm audit` output and source search; no low-code app/account. |
 | Versioning / portability | Git source and lockfile committed | No export or version history | Git contains code; low-code side does not exist. |
-| Ongoing cost | No subscription for local code work | Not assessed | No low-code plan chosen. |
+| Ongoing cost | No subscription for local code work | Free personal Google Sheets access was reported by student; no app created | No paid plan or subscription was purchased. |
 
 ### 9.2 The comparison prompt and the answer
 
@@ -327,7 +327,6 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 | E1 | No real baseline screenshot was saved; browser automation stopped before capture. |
 | E2 | Desktop and narrow screenshots are missing; the CSS breakpoint was not visually verified. |
 | E3 | No low-code app exists to screenshot. |
-| L5 | No free low-code builder or plan was selected and configured. |
 | L7 | Work-phase timer was not started; I will not invent or reconstruct the minutes. |
 | L12 | The required 80-150-word reflection must be written by the student in their own words without assistant drafting. |
 

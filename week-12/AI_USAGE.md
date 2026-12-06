@@ -1,11 +1,11 @@
 # AI Usage Disclosure — Week 12
 
-AI use was expected for this assignment. ChatGPT in Codex desktop (GPT-6/Codex) inspected the provided project and assignment, implemented the code-based contract, updated tests and documentation, and summarized real test/build outputs. The low-code build was not created. The student remains responsible for reviewing and understanding the changes and must complete the personal reflection in `lab-report.md` §10.
+AI use was expected for this assignment. ChatGPT in Codex desktop (GPT-6/Codex) inspected the provided project and assignment, implemented the code-based contract, updated tests and documentation, and summarized real test/build outputs. Google Sheets was selected after the student confirmed access, but no low-code build was created. The student remains responsible for reviewing and understanding the changes and must complete the personal reflection in `lab-report.md` §10.
 
 | Tool | Exact model / plan | Used for | Which files it touched |
 | --- | --- | --- | --- |
 | ChatGPT in Codex desktop | GPT-6 (Codex) | Code build assistance, tests, report/checklist and comparison analysis. | `app/src/App.tsx`, `app/src/booking.ts`, `app/src/booking.test.ts` (restored unchanged from baseline), `app/src/contract.test.ts`, `app/src/index.css`, `app/src/validation.ts`, `lab-report.md`, `AI_USAGE.md`, `submission.yml`, `lowcode/README.md` |
-| Low-code builder assistant | Not used | No low-code builder was selected or configured. | None |
+| Low-code builder assistant | Not used | Google Sheets was selected but not configured; no builder AI was used. | None |
 | ChatGPT in Codex desktop | GPT-6 (Codex) | Comparison of available evidence using the deck's comparison prompt; no low-code evidence was available. | No project files from the comparison step |
 
 **Every file the assistant changed in Task 3 was reviewed by me before I accepted it (§4.4):** no; the student still needs to review the diffs.
