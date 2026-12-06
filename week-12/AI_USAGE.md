@@ -1,12 +1,12 @@
 # AI Usage Disclosure — Week 12
 
-AI use was expected for this assignment. ChatGPT in Codex desktop (GPT-6/Codex) inspected the provided project and assignment, implemented the code-based contract, updated tests and documentation, and summarized real test/build outputs. After the student chose Google Sheets, ChatGPT also generated an importable XLSX formula-table template and documented its formulas. The file has not been imported into or tested in Google Sheets, and the student still needs to verify the target builder, complete the personal reflection in `lab-report.md` §10, and review the submitted changes.
+AI use was expected for this assignment. ChatGPT in Codex desktop (GPT-6/Codex) inspected the provided project and assignment, implemented the code-based contract, updated tests and documentation, and summarized real test/build outputs. After the student chose Google Sheets, ChatGPT generated an importable XLSX formula-table template and documented its formulas. The student imported it into Google Sheets and supplied the live link and screenshot. Codex used that screenshot to update the observed results; it did not inspect the Sheet's formula bar, sharing settings or revision history. The student still needs to complete the personal reflection in `lab-report.md` §10 and review the submitted changes.
 
 | Tool | Exact model / plan | Used for | Which files it touched |
 | --- | --- | --- | --- |
-| ChatGPT in Codex desktop | GPT-6 (Codex) | Code build assistance, tests, report/checklist and comparison analysis; created an XLSX formula-table template for later Google Sheets import. | `app/src/App.tsx`, `app/src/booking.ts`, `app/src/booking.test.ts` (restored unchanged from baseline), `app/src/contract.test.ts`, `app/src/index.css`, `app/src/validation.ts`, `lab-report.md`, `AI_USAGE.md`, `submission.yml`, `lowcode/README.md`, `lowcode/google-sheets-availability-template.xlsx` |
-| Low-code builder assistant | Not used | Google Sheets was selected but not configured; no builder AI was used. | None |
-| ChatGPT in Codex desktop | GPT-6 (Codex) | Comparison of available evidence using the deck's comparison prompt; no low-code evidence was available. | No project files from the comparison step |
+| ChatGPT in Codex desktop | GPT-6 (Codex) | Code build assistance, tests, report/checklist and comparison analysis; created an XLSX formula-table template for Google Sheets import. | `app/src/App.tsx`, `app/src/booking.ts`, `app/src/booking.test.ts` (restored unchanged from baseline), `app/src/contract.test.ts`, `app/src/index.css`, `app/src/validation.ts`, `lab-report.md`, `AI_USAGE.md`, `submission.yml`, `lowcode/README.md`, `lowcode/google-sheets-availability-template.xlsx`, `evidence/lowcode-sheets.png` (student-supplied) |
+| Google Sheets built-in AI | Not used | The student imported the spreadsheet; no builder AI was used. | Live Google Sheet linked from `lowcode/README.md` |
+| ChatGPT in Codex desktop | GPT-6 (Codex) | Compared the code test output with the student-supplied Google Sheets screenshot using the deck's comparison prompt. | `lab-report.md`, `AI_USAGE.md`, `submission.yml` |
 
 **Every file the assistant changed in Task 3 was reviewed by me before I accepted it (§4.4):** no; the student still needs to review the diffs.
 
@@ -14,11 +14,11 @@ AI use was expected for this assignment. ChatGPT in Codex desktop (GPT-6/Codex) 
 
 **No booking rule was changed to make one build pass:** yes; the code follows the fixed rule order and interval predicate.
 
-**No simulated, mocked or hand-typed result is counted as a PASS in §6:** yes; the code verdicts are from Vitest and all low-code cases are NOT RUN.
+**No simulated, mocked or hand-typed result is counted as a PASS in §6:** yes; code verdicts are from Vitest and low-code verdicts match the student-supplied Google Sheets screenshot.
 
 **I tested only my own builds and my own account in §8:** yes; no third-party build or account was tested.
 
-**I labelled every claim in §9.3 after checking it myself:** no; the assistant performed the checks and the student must verify them.
+**I labelled every claim in §9.3 after checking it myself:** no; Codex checked the supplied screenshot, while the student still needs to review the claims.
 
 **I used another assistant as well:** no.
 
