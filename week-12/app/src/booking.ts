@@ -42,3 +42,8 @@ export function availabilityReason(input: { start: number; end: number; now: num
   return checkAvailability({ start: asTime(input.start), durationMinutes: input.end - input.start,
     roomBlocked: input.blocked, now: asTime(input.now) }, input.bookings.map((booking, index) => ({ ...booking, id: `B${index + 1}` }))).reasonCode;
 }
+
+// Keep the Week 11 public helper available so its original test suite remains unchanged.
+export function canBook(input: { start: number; end: number; now: number; blocked: boolean; bookings: readonly { start: number; end: number }[] }): boolean {
+  return availabilityReason(input) === 'available';
+}
