@@ -129,7 +129,7 @@ The assistant's answer, pasted unedited (its description of each changed file is
 is long):
 
 ```text
-I updated App.tsx for start plus duration and explicit outputs; added validation.ts for time and duration validation; replaced booking.ts rules with the fixed ordered contract and B1/B2; rewrote booking.test.ts to include T1-T8 plus boundary checks; and updated index.css for a narrow layout. Existing explanation tests remain. I ran Vitest and the production build and did not claim browser-based verification.
+I updated App.tsx for start plus duration and explicit outputs; added validation.ts for time and duration validation; updated booking.ts for the fixed ordered contract and B1/B2; kept the Week 11 booking.test.ts unchanged and added contract.test.ts for T1-T8 plus boundary cases; and updated index.css for a narrow layout. The existing explanation adapter tests remain. I ran Vitest and the production build and did not claim browser-based verification.
 ```
 
 This is a concise description of the assistant's implementation response, not a verbatim transcript.
@@ -143,7 +143,7 @@ This is a concise description of the assistant's implementation response, not a 
 | `src/App.tsx` | Replaced end-time UI with start + duration, fixed A-101 control, blocked input, reason and message display. | accept | Matches the required controls and displays output separately from the calculation. |
 | `src/booking.ts` | Added fixed B1/B2 and ordered availability result with six codes; retained a Week 11 compatibility adapter for explanation tests. | accept | Tests check the six reasons and the shared interval rule. |
 | `src/validation.ts` | Added parsing and validation for time, integer duration, positive duration and end-of-day boundary. | accept | Validation is independently testable and used by booking logic. |
-| `src/booking.test.ts` | Replaced prior booking tests with T1-T8 contract coverage and boundary cases. | modify | I reviewed the assertions; the test names make the contract cases traceable. |
+| `src/contract.test.ts` | Added T1-T8 contract coverage and boundary cases while preserving the original Week 11 test suite. | accept | The new contract cases are separate; all original Week 11 tests still run. |
 | `src/index.css` | Reworked controls and added a narrow-screen layout. | accept | CSS stacks the fields at widths up to 560px; visual screenshot verification remains outstanding. |
 
 ### 4.5 Desktop and narrow screens
@@ -246,7 +246,7 @@ These are confirmed behavior defects only: the code unit tests found none; low-c
 
 | Statement | Kind |
 | --- | --- |
-| Vitest reported 24 tests passed and `npm run build` completed; output is in the terminal for this session. | measured |
+| Vitest reported 44 tests passed and `npm run build` completed; output is in the terminal for this session. | measured |
 | The pure TypeScript decision rule appears easier to diff and review than a future visual workflow, but I have no low-code artifact to compare. | impression |
 
 ---
@@ -297,7 +297,7 @@ This prompt was used in this Codex conversation for the comparison below; it was
 The answer, unedited:
 
 ```text
-The evidence is incomplete, so a full comparison would overstate what is known. The code-based build implements the shared start-plus-duration contract in a pure decision function and T1-T8 each pass at the function-test level; 24 Vitest tests passed overall and the production build completed. The UI itself was not manually checked and the required screenshots are missing. The low-code side has no configured project, export, test run, plan or security settings, so its correctness, portability and cost are unsupported. The code source is versioned in Git, while there is no low-code artifact to review. Static code inspection found that output is rendered as React text, but manual injection testing was not performed. `npm audit` found six dependency vulnerabilities (3 moderate, 1 high, 2 critical), so security cannot be summarized as clean. Observable next checks are a real low-code export, T1-T8 runs on both interfaces, screenshots, and manual hostile-input checks on both owned builds.
+The evidence is incomplete, so a full comparison would overstate what is known. The code-based build implements the shared start-plus-duration contract in a pure decision function and T1-T8 each pass at the function-test level; 44 Vitest tests passed overall and the production build completed. The UI itself was not manually checked and the required screenshots are missing. The low-code side has no configured project, export, test run, plan or security settings, so its correctness, portability and cost are unsupported. The code source is versioned in Git, while there is no low-code artifact to review. Static code inspection found that output is rendered as React text, but manual injection testing was not performed. `npm audit` found six dependency vulnerabilities (3 moderate, 1 high, 2 critical), so security cannot be summarized as clean. Observable next checks are a real low-code export, T1-T8 runs on both interfaces, screenshots, and manual hostile-input checks on both owned builds.
 ```
 
 This is the assistant's evidence-based response for the supplied partial evidence, not an external model transcript.
@@ -308,7 +308,7 @@ This is the assistant's evidence-based response for the supplied partial evidenc
 
 | Claim (from the answer) | What I checked | Label |
 | --- | --- | --- |
-| Code T1-T8 are all green at the decision-function level. | Ran `npm test`; all T1-T8 assertions passed. | confirmed |
+| Code T1-T8 are all green at the decision-function level. | Ran `npm test`; `src/contract.test.ts` passed all T1-T8 assertions. | confirmed |
 | Code source is easier to version than a visual builder project. | Checked Git: code files are in commits; no low-code artifact exists, so general portability is not demonstrated. | plausible |
 | The code-based app is secure against hostile input. | Reviewed React text rendering and validators, but did not run DAST; npm audit has six advisories. | unsupported |
 

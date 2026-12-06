@@ -4,7 +4,7 @@ AI use was expected for this assignment. ChatGPT in Codex desktop (GPT-6/Codex) 
 
 | Tool | Exact model / plan | Used for | Which files it touched |
 | --- | --- | --- | --- |
-| ChatGPT in Codex desktop | GPT-6 (Codex) | Code build assistance, tests, report/checklist and comparison analysis. | `app/src/App.tsx`, `app/src/booking.ts`, `app/src/booking.test.ts`, `app/src/index.css`, `app/src/validation.ts`, `lab-report.md`, `AI_USAGE.md`, `submission.yml`, `lowcode/README.md` |
+| ChatGPT in Codex desktop | GPT-6 (Codex) | Code build assistance, tests, report/checklist and comparison analysis. | `app/src/App.tsx`, `app/src/booking.ts`, `app/src/booking.test.ts` (restored unchanged from baseline), `app/src/contract.test.ts`, `app/src/index.css`, `app/src/validation.ts`, `lab-report.md`, `AI_USAGE.md`, `submission.yml`, `lowcode/README.md` |
 | Low-code builder assistant | Not used | No low-code builder was selected or configured. | None |
 | ChatGPT in Codex desktop | GPT-6 (Codex) | Comparison of available evidence using the deck's comparison prompt; no low-code evidence was available. | No project files from the comparison step |
 
