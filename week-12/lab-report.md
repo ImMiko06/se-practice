@@ -158,22 +158,46 @@ The CSS switches to a single-column form below 560px and the page uses a fluid h
 
 | | |
 | --- | --- |
-| Builder | Google Sheets (selected; no project configured). |
-| Plan (must be a free one: say so) | Free personal account access reported by the student; not opened or verified in this session. |
+| Builder | Google Sheets (selected; an importable XLSX formula table is prepared). |
+| Plan (must be a free one: say so) | Student reported access to a free personal account; the account and plan were not opened or verified in this session. |
 | Built-in AI used (`no`, or `yes` and for what) | no |
-| Export (what is in `lowcode/`) | `lowcode/README.md` documents that no build/export exists. |
+| Export (what is in `lowcode/`) | `google-sheets-availability-template.xlsx`, prepared for import into Google Sheets; native import has not been done. |
 
 ### 5.2 The configuration
 
 | | |
 | --- | --- |
-| Start-time control | Not configured; a time input is still required. |
-| Duration control | Not configured; a positive whole-minute input is still required. |
-| Room-status control | Not configured; blocked yes/no is still required. |
-| Current-time control | Not configured; it must be settable to 09:00 for shared tests. |
-| Bookings data (where B1 and B2 live) | Not configured; B1/B2 exist only in the code build. |
-| Availability workflow (the rules, in order) | Not configured. |
-| Expressions or scripts (paste each one) | None; no Google Sheet formulas or AppSheet expressions were created. |
+| Start-time control | Amber `start` inputs in T1–T7, initialized with the common test values. |
+| Duration control | Amber whole-minute `durationMinutes` inputs in T1–T7. |
+| Room-status control | Amber yes/no `roomBlocked` inputs in T1–T7. |
+| Current-time control | Amber `now` input in each row, initialized to 09:00. |
+| Bookings data (where B1 and B2 live) | Fixed source table at right: B1 10:00-11:00 and B2 14:00-15:00. |
+| Availability workflow (the rules, in order) | Formula checks invalid input, past start, duration over 120, blocked room, overlap with B1/B2, then available. Formulas were evaluated in the workbook generator, not in Google Sheets. |
+| Expressions or scripts (paste each one) | Full formulas for row 6 and the fill-down instructions are below. |
+
+Reason code formula in `H6`, filled down through `H12`:
+
+```text
+=IF(OR(LEN(C6)<>5,MID(C6,3,1)<>":",D6<=0,D6<>INT(D6),((VALUE(LEFT(C6,2))*60+VALUE(RIGHT(C6,2)))+D6)>1440),"invalid_time",IF((VALUE(LEFT(C6,2))*60+VALUE(RIGHT(C6,2)))<=(VALUE(LEFT(F6,2))*60+VALUE(RIGHT(F6,2))),"past_time",IF(D6>120,"too_long",IF(E6="yes","room_blocked",IF(OR(AND((VALUE(LEFT(C6,2))*60+VALUE(RIGHT(C6,2)))<660,((VALUE(LEFT(C6,2))*60+VALUE(RIGHT(C6,2)))+D6)>600),AND((VALUE(LEFT(C6,2))*60+VALUE(RIGHT(C6,2)))<900,((VALUE(LEFT(C6,2))*60+VALUE(RIGHT(C6,2)))+D6)>840)),"overlap","available")))))
+```
+
+Availability formula in `G6`, filled down through `G12`:
+
+```text
+=H6="available"
+```
+
+Message formula in `I6`, filled down through `I12`:
+
+```text
+=IF(H6="available","Room A-101 is available.",IF(H6="invalid_time","Enter a valid time and a positive whole-minute duration.",IF(H6="past_time","Choose a start time later than now.",IF(H6="too_long","A booking can last at most 120 minutes.",IF(H6="room_blocked","Room A-101 is blocked.",IF(H6="overlap","The request overlaps an existing booking.",""))))))
+```
+
+T8 booking-source check in `H13`:
+
+```text
+=IF(AND(K6="B1",L6="10:00-11:00",K7="B2",L7="14:00-15:00"),"unchanged","changed")
+```
 
 ### 5.3 What the builder cannot implement
 
@@ -182,11 +206,11 @@ One row per requirement it could not meet, and what you did instead. If it met t
 
 | Requirement | What I did instead |
 | --- | --- |
-| No form or formula workflow was created in Google Sheets | No substitute was made; the second implementation remains unfinished and its unsupported features were not assessed. |
+| Google Sheets import, native recalculation and account-level sharing settings were not verified | Prepared an importable `.xlsx` formula table instead. Import it into Google Sheets, confirm formulas recalculate, run T1–T8 there, and review sharing settings before claiming a completed Google Sheets build. |
 
 ### 5.4 Incomplete, mocked or simulated
 
-There is no low-code app, so all controls, workflow, tests, security results and screenshots are not run. None are simulated or counted as PASS.
+The local workbook contains the controls, booking source and formulas, and its displayed T1–T7 outputs were evaluated by the workbook generator. The workbook has not been imported into Google Sheets, so target-builder T1–T8 tests, Google Sheets security review and low-code screenshots are NOT RUN. The local preview is not evidence of a Google Sheets build.
 
 ---
 
@@ -277,11 +301,11 @@ implementation + debugging from §7.1, in minutes.
 
 | Criterion | Code-based | Low-code | Evidence |
 | --- | --- | --- | --- |
-| Functional tests | 8/8 at decision-function level | 0/8; not built or run | T1-T8 Vitest tests pass on the deterministic function; no low-code evidence. |
+| Functional tests | 8/8 at decision-function level | 0/8 in Google Sheets; local workbook formula outputs match T1–T7 | T1-T8 Vitest tests pass on the deterministic function; local formula evaluation is not a target-builder test. |
 | Build and repair time | Not measured | Not built | Timer not started; no totals asserted. |
 | Customization | TypeScript source can be directly changed | No artifact to assess | Code changes are visible in `app/src`; no builder workflow. |
 | Security controls | Static checks found no HTML injection sink; npm audit has six advisories; runtime DAST not run. | Not assessed | `npm audit` output and source search; no low-code app/account. |
-| Versioning / portability | Git source and lockfile committed | No export or version history | Git contains code; low-code side does not exist. |
+| Versioning / portability | Git source and lockfile committed | Local XLSX template is in Git; no Google Sheets version history | The workbook is importable, but native portability was not tested. |
 | Ongoing cost | No subscription for local code work | Free personal Google Sheets access was reported by student; no app created | No paid plan or subscription was purchased. |
 
 ### 9.2 The comparison prompt and the answer
@@ -326,7 +350,7 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 | --- | --- |
 | E1 | No real baseline screenshot was saved; browser automation stopped before capture. |
 | E2 | Desktop and narrow screenshots are missing; the CSS breakpoint was not visually verified. |
-| E3 | No low-code app exists to screenshot. |
+| E3 | No Google Sheets build was imported or captured; the local XLSX preview is not accepted as a builder screenshot. |
 | L7 | Work-phase timer was not started; I will not invent or reconstruct the minutes. |
 | L12 | The required 80-150-word reflection must be written by the student in their own words without assistant drafting. |
 
