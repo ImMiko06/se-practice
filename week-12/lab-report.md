@@ -60,7 +60,7 @@ Command: npm test (from week-12/app/), run before changing the application.
 
 <!-- What evidence/baseline.png shows. Write below this line -->
 
-Not captured: browser automation stopped before I could save a real baseline screenshot. No screenshot is claimed as evidence.
+`evidence/baseline.png` is a headless Chrome capture of the app files restored from the frozen baseline commit `49a39fd`. It shows the Week 11 start/end controls and its original B1 booking.
 
 ---
 
@@ -144,11 +144,11 @@ This is a concise description of the assistant's implementation response, not a 
 | `src/booking.ts` | Added fixed B1/B2 and ordered availability result with six codes; retained a Week 11 compatibility adapter for explanation tests. | accept | Tests check the six reasons and the shared interval rule. |
 | `src/validation.ts` | Added parsing and validation for time, integer duration, positive duration and end-of-day boundary. | accept | Validation is independently testable and used by booking logic. |
 | `src/contract.test.ts` | Added T1-T8 contract coverage and boundary cases while preserving the original Week 11 test suite. | accept | The new contract cases are separate; all original Week 11 tests still run. |
-| `src/index.css` | Reworked controls and added a narrow-screen layout. | accept | CSS stacks the fields at widths up to 560px; visual screenshot verification remains outstanding. |
+| `src/index.css` | Reworked controls and added a narrow-screen layout; the evidence pass found and fixed content overflow at 400px. | accept | The final 400px screenshot shows the heading and fields within the viewport; `npm run build` succeeds. |
 
 ### 4.5 Desktop and narrow screens
 
-The CSS switches to a single-column form below 560px and the page uses a fluid heading and full-width button. `code-desktop.png` and `code-narrow.png` were not captured because browser automation stopped before a screenshot could be saved; responsive appearance is not visually verified.
+The CSS switches to a single-column form below 560px and the page uses a fluid heading and full-width button. I captured `evidence/code-desktop.png` at 1440×1000 and `evidence/code-narrow.png` at 400×880 in headless Chrome. The narrow capture initially exposed overflow; after constraining the page and heading widths, the final screenshot shows the heading and all controls within the viewport. `npm run build` succeeded after the CSS correction.
 
 ---
 
@@ -240,10 +240,10 @@ Whole minutes, timed as you went.
 
 | Phase | Code-based | Low-code |
 | --- | --- | --- |
-| Setup | Not timed | Not timed |
-| Implementation | Not timed | Not timed |
-| Debugging | Not timed | Not timed |
-| Testing | Not timed | Not timed |
+| Setup | Not recorded when performed | Not recorded when performed |
+| Implementation | Not recorded when performed | Not recorded when performed |
+| Debugging | Not recorded when performed | Not recorded when performed |
+| Testing | Not recorded when performed | Not recorded when performed |
 
 The timer was not started at the beginning of the work. I have not reconstructed minute totals after the fact.
 
@@ -270,8 +270,9 @@ These are confirmed behavior defects only. The code tests found none in the test
 
 | Statement | Kind |
 | --- | --- |
-| Vitest reported 44 tests passed and `npm run build` completed; output is in the terminal for this session. | measured |
+| Vitest previously reported 44 tests passed; `npm run build` succeeded after the responsive CSS correction. | measured |
 | The supplied Google Sheets screenshot displays expected results for T1–T8. | measured |
+| Baseline and code screenshots were captured from the baseline commit and the current app at 1440px and 400px viewport widths. | measured |
 | The code build is easier to review through Git diffs and unit tests; the live Sheet sharing and revision history still need checking. | impression |
 
 ---
@@ -303,7 +304,7 @@ implementation + debugging from §7.1, in minutes.
 | Criterion | Code-based | Low-code | Evidence |
 | --- | --- | --- | --- |
 | Functional tests | 8/8 at decision-function level | 8/8 displayed in Google Sheets | Vitest output and supplied screenshot `evidence/lowcode-sheets.png`. |
-| Build and repair time | Not measured | Not measured | Timer was not started; no totals asserted. |
+| Build and repair time | Not recorded | Not recorded | The original phases were not timed; no totals asserted. |
 | Customization | TypeScript source can be directly changed | Table inputs and formulas can be edited in Sheets | Code diff and screenshot; formula editability was not separately demonstrated. |
 | Security controls | Static checks found no HTML injection sink; npm audit has six advisories; runtime DAST not run. | Sharing scope and platform controls not reviewed | `npm audit` output; Google Sheet screenshot does not show access settings. |
 | Versioning / portability | Git source and lockfile committed | Google Sheet link supplied; revision history and export not checked | Source XLSX is in Git; live Sheet history was not inspected. |
@@ -349,9 +350,7 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| E1 | No real baseline screenshot was saved; browser automation stopped before capture. |
-| E2 | Desktop and narrow screenshots are missing; the CSS breakpoint was not visually verified. |
-| L7 | Work-phase timer was not started; I will not invent or reconstruct the minutes. |
+| L7 | The original work phases were not timed; I will not invent or reconstruct the minutes. |
 | L12 | The required 80-150-word reflection must be written by the student in their own words without assistant drafting. |
 
 ---
