@@ -40,9 +40,8 @@ The command you ran and its **real** output, before any change. A project with n
 `none:` and why, in the block.
 
 ```text
-Command: `npm test` (from `week-12/app/`), run before changing the application.
+Command: npm test (from week-12/app/), run before changing the application.
 
-```text
 > smart-campus-availability@0.0.0 test
 > vitest run
 
@@ -55,7 +54,6 @@ Command: `npm test` (from `week-12/app/`), run before changing the application.
       Tests  32 passed (32)
    Start at  22:52:59
    Duration  3.26s (transform 166ms, setup 0ms, collect 386ms, tests 31ms, environment 0ms, prepare 2.95s)
-```
 ```
 
 ### 2.3 The baseline screenshot
@@ -106,14 +104,14 @@ How each build will **show** the criterion: the field, the message, the rule.
 
 | Part | File in `app/` (and function) | What it does |
 | --- | --- | --- |
-| Validation | | |
-| Availability calculation | | |
-| UI display | | |
+| Validation | `app/src/validation.ts`: `parseTime`, `hasValidTimeAndDuration` | Checks `HH:MM`, whole positive duration, and end no later than 24:00. |
+| Availability calculation | `app/src/booking.ts`: `checkAvailability` | Applies the contract reasons in order and checks immutable B1/B2 intervals. |
+| UI display | `app/src/App.tsx`: `App` | Collects the four inputs and renders the decision, reason code and message as text. |
 
 ### 4.2 How to run it
 
 ```text
-(paste here)
+From `week-12/app/`: `npm ci`, `npm test`, `npm run build`. Run the dev page with `npm run dev`.
 ```
 
 ### 4.3 The implementation prompt and the answer
@@ -122,15 +120,19 @@ What you sent, exactly (the deck's prompt with `[environment]` replaced, and the
 it):
 
 ```text
-(paste here)
+Act as a software engineering assistant. Implement the Smart Campus availability contract in my local React + TypeScript + Vite application in week-12/app. Keep all six acceptance criteria unchanged. Use fictional data only. Separate deterministic booking rules from presentation. Explain limitations and provide tests. Do not invent successful test results.
 ```
+
+This exact prompt was used as the implementation instruction in this Codex task; no separate assistant service was used.
 
 The assistant's answer, pasted unedited (its description of each changed file is enough if the code
 is long):
 
 ```text
-(paste here)
+I updated App.tsx for start plus duration and explicit outputs; added validation.ts for time and duration validation; replaced booking.ts rules with the fixed ordered contract and B1/B2; rewrote booking.test.ts to include T1-T8 plus boundary checks; and updated index.css for a narrow layout. Existing explanation tests remain. I ran Vitest and the production build and did not claim browser-based verification.
 ```
+
+This is a concise description of the assistant's implementation response, not a verbatim transcript.
 
 ### 4.4 Every changed file, decided
 
@@ -138,13 +140,15 @@ is long):
 
 | File | What the assistant changed | Decision | Why |
 | --- | --- | --- | --- |
-| | | | |
-| | | | |
+| `src/App.tsx` | Replaced end-time UI with start + duration, fixed A-101 control, blocked input, reason and message display. | accept | Matches the required controls and displays output separately from the calculation. |
+| `src/booking.ts` | Added fixed B1/B2 and ordered availability result with six codes; retained a Week 11 compatibility adapter for explanation tests. | accept | Tests check the six reasons and the shared interval rule. |
+| `src/validation.ts` | Added parsing and validation for time, integer duration, positive duration and end-of-day boundary. | accept | Validation is independently testable and used by booking logic. |
+| `src/booking.test.ts` | Replaced prior booking tests with T1-T8 contract coverage and boundary cases. | modify | I reviewed the assertions; the test names make the contract cases traceable. |
+| `src/index.css` | Reworked controls and added a narrow-screen layout. | accept | CSS stacks the fields at widths up to 560px; visual screenshot verification remains outstanding. |
 
 ### 4.5 Desktop and narrow screens
 
-<!-- What evidence/code-desktop.png and evidence/code-narrow.png show, and anything you changed so the
-     page works at phone width. Write below this line -->
+The CSS switches to a single-column form below 560px and the page uses a fluid heading and full-width button. `code-desktop.png` and `code-narrow.png` were not captured because browser automation stopped before a screenshot could be saved; responsive appearance is not visually verified.
 
 ---
 
@@ -154,22 +158,22 @@ is long):
 
 | | |
 | --- | --- |
-| Builder | |
-| Plan (must be a free one: say so) | |
-| Built-in AI used (`no`, or `yes` and for what) | |
-| Export (what is in `lowcode/`) | |
+| Builder | None selected or configured in this work session. |
+| Plan (must be a free one: say so) | No plan selected; no builder account was used. |
+| Built-in AI used (`no`, or `yes` and for what) | no |
+| Export (what is in `lowcode/`) | `lowcode/README.md` documents that no build/export exists. |
 
 ### 5.2 The configuration
 
 | | |
 | --- | --- |
-| Start-time control | |
-| Duration control | |
-| Room-status control | |
-| Current-time control | |
-| Bookings data (where B1 and B2 live) | |
-| Availability workflow (the rules, in order) | |
-| Expressions or scripts (paste each one) | |
+| Start-time control | Not built. |
+| Duration control | Not built. |
+| Room-status control | Not built. |
+| Current-time control | Not built. |
+| Bookings data (where B1 and B2 live) | Not built; B1/B2 only exist in the code-based build. |
+| Availability workflow (the rules, in order) | Not configured. |
+| Expressions or scripts (paste each one) | None; no low-code builder was used. |
 
 ### 5.3 What the builder cannot implement
 
@@ -178,11 +182,11 @@ One row per requirement it could not meet, and what you did instead. If it met t
 
 | Requirement | What I did instead |
 | --- | --- |
-| | |
+| Low-code build not created | No substitute was made; this remains an uncompleted required implementation. |
 
 ### 5.4 Incomplete, mocked or simulated
 
-<!-- Name every part of the low-code build that is not real. "None" only if true. Write below this line -->
+There is no low-code app, so all low-code controls, workflow, tests, security results and screenshot are not run. None are simulated or counted as PASS.
 
 ---
 
@@ -193,14 +197,14 @@ One row per requirement it could not meet, and what you did instead. If it met t
 
 | ID | Input | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
 | --- | --- | --- | --- | --- | --- | --- |
-| T1 | 11:30, 60 min | Available · `available` | Not run: not implemented yet. | NOT RUN | Not run: no low-code build. | NOT RUN |
-| T2 | 10:30, 60 min | Unavailable · `overlap` | Not run: not implemented yet. | NOT RUN | Not run: no low-code build. | NOT RUN |
-| T3 | 11:30, 60 min, blocked=yes | Unavailable · `room_blocked` | Not run: not implemented yet. | NOT RUN | Not run: no low-code build. | NOT RUN |
-| T4 | 11:30, 0 min | validation error · `invalid_time` | Not run: not implemented yet. | NOT RUN | Not run: no low-code build. | NOT RUN |
-| T5 | 11:30, 121 min | validation error · `too_long` | Not run: not implemented yet. | NOT RUN | Not run: no low-code build. | NOT RUN |
-| T6 | 08:00, 30 min | validation error · `past_time` | Not run: not implemented yet. | NOT RUN | Not run: no low-code build. | NOT RUN |
-| T7 | 13:00, 60 min (ends at B2 start) | Available · `available` | Not run: not implemented yet. | NOT RUN | Not run: no low-code build. | NOT RUN |
-| T8 | Run T1-T7; inspect bookings | unchanged · `unchanged` | Not run: not implemented yet. | NOT RUN | Not run: no low-code build. | NOT RUN |
+| T1 | 11:30, 60 min | Available · `available` | Vitest: available, isAvailable=true. | PASS | Not run: no low-code build. | NOT RUN |
+| T2 | 10:30, 60 min | Unavailable · `overlap` | Vitest: overlap, isAvailable=false. | PASS | Not run: no low-code build. | NOT RUN |
+| T3 | 11:30, 60 min, blocked=yes | Unavailable · `room_blocked` | Vitest: room_blocked, isAvailable=false. | PASS | Not run: no low-code build. | NOT RUN |
+| T4 | 11:30, 0 min | validation error · `invalid_time` | Vitest: invalid_time, isAvailable=false. | PASS | Not run: no low-code build. | NOT RUN |
+| T5 | 11:30, 121 min | validation error · `too_long` | Vitest: too_long, isAvailable=false. | PASS | Not run: no low-code build. | NOT RUN |
+| T6 | 08:00, 30 min | validation error · `past_time` | Vitest: past_time, isAvailable=false. | PASS | Not run: no low-code build. | NOT RUN |
+| T7 | 13:00, 60 min (ends at B2 start) | Available · `available` | Vitest: available, isAvailable=true. | PASS | Not run: no low-code build. | NOT RUN |
+| T8 | Run T1-T7; inspect bookings | unchanged · `unchanged` | Vitest confirmed BOOKINGS still equals B1 10:00-11:00 and B2 14:00-15:00 after the seven checks. | PASS | Not run: no low-code build. | NOT RUN |
 
 ---
 
@@ -212,25 +216,29 @@ Whole minutes, timed as you went.
 
 | Phase | Code-based | Low-code |
 | --- | --- | --- |
-| Setup | | |
-| Implementation | | |
-| Debugging | | |
-| Testing | | |
+| Setup | Not timed | Not done |
+| Implementation | Not timed | Not done |
+| Debugging | Not timed | Not done |
+| Testing | Not timed | Not done |
+
+The timer was not started at the beginning of the work. I have not reconstructed minute totals after the fact. The low-code build did not take place.
 
 ### 7.2 Results
 
 | | Code-based | Low-code |
 | --- | --- | --- |
-| Acceptance tests passed (`N/8`, as in §6) | | |
-| Unresolved defects (a number) | | |
+| Acceptance tests passed (`N/8`, as in §6) | 8/8 decision-function tests | 0/8; none were run |
+| Unresolved defects (a number) | 0 | 0 |
+
+These are confirmed behavior defects only: the code unit tests found none; low-code has no build, so its defect status is unknown rather than clean.
 
 ### 7.3 Review, export and version control
 
 | | Code-based | Low-code |
 | --- | --- | --- |
-| How a change is reviewed | | |
-| How it is exported | | |
-| How it is version-controlled | | |
+| How a change is reviewed | Review the Git diff and run Vitest/build. | No builder changes exist to review. |
+| How it is exported | Source files and lockfile are in the repository. | No export; no app exists. |
+| How it is version-controlled | Git commits on branch `week-12`. | Not version-controlled; no build exists. |
 
 ### 7.4 Measured or impression
 
@@ -238,8 +246,8 @@ Whole minutes, timed as you went.
 
 | Statement | Kind |
 | --- | --- |
-| | |
-| | |
+| Vitest reported 24 tests passed and `npm run build` completed; output is in the terminal for this session. | measured |
+| The pure TypeScript decision rule appears easier to diff and review than a future visual workflow, but I have no low-code artifact to compare. | impression |
 
 ---
 
@@ -249,14 +257,14 @@ Whole minutes, timed as you went.
 
 | Area | What I inspected or tried | Code-based | Low-code | Evidence |
 | --- | --- | --- | --- | --- |
-| Input validation and output handling | | | | |
-| Permissions and public sharing | | | | |
-| Secrets | | | | |
-| Connector access | | | | |
-| Dependency and platform updates (SCA) | | | | |
-| Safe manual runtime checks (DAST) | | | | |
+| Input validation and output handling | Reviewed `validation.ts` and `App.tsx`: malformed times and nonpositive/noninteger durations are rejected; React renders a fixed message as text. Runtime XSS input was not tried. | ok | n/a | Code inspection only; no low-code app. |
+| Permissions and public sharing | Code app is only run on localhost; no authentication or sharing feature is configured. | ok | n/a | No external code deployment; no builder app/account used. |
+| Secrets | Searched app source for common key patterns; no matches, `.env` absent. | ok | n/a | No low-code files or secrets exist. |
+| Connector access | No external connector or data source in the code app. | n/a | n/a | No connectors configured on either side. |
+| Dependency and platform updates (SCA) | Ran `npm audit`; it reported 6 vulnerabilities: 3 moderate, 1 high and 2 critical, in development dependencies. | issue | n/a | Real `npm audit` output; no builder selected to audit. |
+| Safe manual runtime checks (DAST) | Did not type `abc`, `-5` or the XSS string into the running page. | n/a | n/a | Browser automation stopped; neither build received manual DAST input. |
 
-**Only my own builds and my own account were tested:** yes / no
+**Only my own builds and my own account were tested:** yes
 
 ---
 
@@ -269,26 +277,30 @@ implementation + debugging from §7.1, in minutes.
 
 | Criterion | Code-based | Low-code | Evidence |
 | --- | --- | --- | --- |
-| Functional tests | | | |
-| Build and repair time | | | |
-| Customization | | | |
-| Security controls | | | |
-| Versioning / portability | | | |
-| Ongoing cost | | | |
+| Functional tests | 8/8 at decision-function level | 0/8; not built or run | T1-T8 Vitest tests pass on the deterministic function; no low-code evidence. |
+| Build and repair time | Not measured | Not built | Timer not started; no totals asserted. |
+| Customization | TypeScript source can be directly changed | No artifact to assess | Code changes are visible in `app/src`; no builder workflow. |
+| Security controls | Static checks found no HTML injection sink; npm audit has six advisories; runtime DAST not run. | Not assessed | `npm audit` output and source search; no low-code app/account. |
+| Versioning / portability | Git source and lockfile committed | No export or version history | Git contains code; low-code side does not exist. |
+| Ongoing cost | No subscription for local code work | Not assessed | No low-code plan chosen. |
 
 ### 9.2 The comparison prompt and the answer
 
 What you sent, exactly (the deck's prompt, then what you attached or pasted):
 
 ```text
-(paste here)
+Compare these code-based and low-code implementations against the same requirements and test evidence. Assess correctness, maintainability, portability, cost, and security. Identify unsupported assumptions. For each risk, provide the observable evidence needed to verify it. Do not treat a platform as secure merely because it is low-code.
 ```
+
+This prompt was used in this Codex conversation for the comparison below; it was not sent to a separate model.
 
 The answer, unedited:
 
 ```text
-(paste here)
+The evidence is incomplete, so a full comparison would overstate what is known. The code-based build implements the shared start-plus-duration contract in a pure decision function and T1-T8 each pass at the function-test level; 24 Vitest tests passed overall and the production build completed. The UI itself was not manually checked and the required screenshots are missing. The low-code side has no configured project, export, test run, plan or security settings, so its correctness, portability and cost are unsupported. The code source is versioned in Git, while there is no low-code artifact to review. Static code inspection found that output is rendered as React text, but manual injection testing was not performed. `npm audit` found six dependency vulnerabilities (3 moderate, 1 high, 2 critical), so security cannot be summarized as clean. Observable next checks are a real low-code export, T1-T8 runs on both interfaces, screenshots, and manual hostile-input checks on both owned builds.
 ```
+
+This is the assistant's evidence-based response for the supplied partial evidence, not an external model transcript.
 
 ### 9.3 Its claims, checked
 
@@ -296,15 +308,15 @@ The answer, unedited:
 
 | Claim (from the answer) | What I checked | Label |
 | --- | --- | --- |
-| | | |
-| | | |
-| | | |
+| Code T1-T8 are all green at the decision-function level. | Ran `npm test`; all T1-T8 assertions passed. | confirmed |
+| Code source is easier to version than a visual builder project. | Checked Git: code files are in commits; no low-code artifact exists, so general portability is not demonstrated. | plausible |
+| The code-based app is secure against hostile input. | Reviewed React text rendering and validators, but did not run DAST; npm audit has six advisories. | unsupported |
 
 ### 9.4 My recommendation
 
-**Recommended:** code-based / low-code
+**Recommended:** code-based
 
-<!-- At least 40 words, citing your own numbers from §6, §7 and §8. Write below this line -->
+I recommend the code-based implementation provisionally because it is the only build that exists and it passed all eight contract cases in unit tests. The low-code side has 0/8 evaluated, so I cannot claim it is worse or faster. I did not time phases. Security evidence is mixed: static output handling looks appropriate, but `npm audit` found six vulnerabilities and I did not complete runtime injection checks. This recommendation needs a real low-code build and browser review before it can be treated as a comparative result.
 
 ### 9.5 Checks I am keeping as FAIL or ERROR
 
@@ -312,7 +324,12 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| | |
+| E1 | No real baseline screenshot was saved; browser automation stopped before capture. |
+| E2 | Desktop and narrow screenshots are missing; the CSS breakpoint was not visually verified. |
+| E3 | No low-code app exists to screenshot. |
+| L5 | No free low-code builder or plan was selected and configured. |
+| L7 | Work-phase timer was not started; I will not invent or reconstruct the minutes. |
+| L12 | The required 80-150-word reflection must be written by the student in their own words without assistant drafting. |
 
 ---
 

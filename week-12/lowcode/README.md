@@ -1,0 +1,1 @@
+No low-code builder account or project was selected or used during this work session, so there is no configuration or export to include. No screenshots show a low-code build; tests and security checks for that side remain not run. This folder is intentionally not presented as an implementation.
