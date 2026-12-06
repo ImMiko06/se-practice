@@ -236,16 +236,16 @@ The student supplied a screenshot of the imported Google Sheet. It displays expe
 
 ### 7.1 Minutes per phase
 
-Whole minutes, timed as you went.
+Whole minutes. The timer was not started during the work.
 
 | Phase | Code-based | Low-code |
 | --- | --- | --- |
-| Setup | Not recorded when performed | Not recorded when performed |
-| Implementation | Not recorded when performed | Not recorded when performed |
-| Debugging | Not recorded when performed | Not recorded when performed |
-| Testing | Not recorded when performed | Not recorded when performed |
+| Setup | Not measured | Not measured |
+| Implementation | Not measured | Not measured |
+| Debugging | Not measured | Not measured |
+| Testing | Not measured | Not measured |
 
-The timer was not started at the beginning of the work. I have not reconstructed minute totals after the fact.
+The timer was not started at the beginning of the work, so all eight values are marked `Not measured`. I have not reconstructed minute totals after the fact.
 
 ### 7.2 Results
 
@@ -304,7 +304,7 @@ implementation + debugging from §7.1, in minutes.
 | Criterion | Code-based | Low-code | Evidence |
 | --- | --- | --- | --- |
 | Functional tests | 8/8 at decision-function level | 8/8 displayed in Google Sheets | Vitest output and supplied screenshot `evidence/lowcode-sheets.png`. |
-| Build and repair time | Not recorded | Not recorded | The original phases were not timed; no totals asserted. |
+| Build and repair time | Not measured | Not measured | The timer was not started; no time totals are asserted. |
 | Customization | TypeScript source can be directly changed | Table inputs and formulas can be edited in Sheets | Code diff and screenshot; formula editability was not separately demonstrated. |
 | Security controls | Static checks found no HTML injection sink; npm audit has six advisories; runtime DAST not run. | Sharing scope and platform controls not reviewed | `npm audit` output; Google Sheet screenshot does not show access settings. |
 | Versioning / portability | Git source and lockfile committed | Google Sheet link supplied; revision history and export not checked | Source XLSX is in Git; live Sheet history was not inspected. |
