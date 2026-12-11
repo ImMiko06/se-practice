@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A small, multilingual portfolio of coursework by Yelemes Meyirzhan.">
+  <meta name="theme-color" content="#173d40">
+  <title>Yelemes Meyirzhan — Student Portfolio</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<header class="wrap top">
+  <a class="brand" href="#home" data-i18n="brand">Yelemes Meyirzhan</a>
+  <nav class="nav" id="main-nav" aria-label="Primary navigation" data-i18n-attr="aria-label:navLabel">
+    <a href="#about" data-i18n="navAbout">About</a><a href="#work" data-i18n="navWork">Selected work</a><a href="#contact" data-i18n="navContact">Contact</a>
+  </nav>
+  <div class="top-actions">
+    <div class="languages" aria-label="Choose language" data-i18n-attr="aria-label:languageLabel">
+      <button type="button" data-lang="kk" aria-pressed="false">ҚАЗ</button><button type="button" data-lang="ru" aria-pressed="false">РУС</button><button type="button" data-lang="en" aria-pressed="true">ENG</button>
+    </div>
+    <span id="language-status" class="visually-hidden" role="status" aria-live="polite"></span>
+    <button type="button" class="menu" id="menu-button" aria-expanded="false" aria-controls="main-nav" data-i18n="menu">Menu</button>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <section id="home" class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy"><span class="eyebrow" data-i18n="eyebrow">Student portfolio · KBTU</span><h1 id="hero-title" data-i18n="heroTitle">Learning by building, one project at a time.</h1><p data-i18n="heroText">I study at KBTU and collect selected coursework and software projects here. Project details are linked to their source.</p><span class="pill" data-i18n="pill">Open to learning</span></div>
+    <div class="visual" role="img" aria-label="Abstract hills and rising sun illustration" data-i18n-attr="aria-label:visualAlt"><span class="sun"></span><span class="gridmark"></span><span class="arc"></span><span class="visual-label" data-i18n="visualLabel">Ideas in progress</span></div>
+  </section>
+  <section id="about" class="section" aria-labelledby="about-title"><div class="section-head"><h2 id="about-title" data-i18n="aboutTitle">A little about this page</h2><p data-i18n="aboutText">A compact portfolio for coursework and learning projects. No private contact details or documents are included.</p></div></section>
+  <section id="work" class="section" aria-labelledby="work-title"><div class="section-head"><h2 id="work-title" data-i18n="workTitle">Selected work</h2><p data-i18n="workIntro">One verified course project, with the source available to inspect.</p></div><div class="work-grid"><article class="panel"><span class="index">01 / COURSEWORK</span><h3 data-i18n="projectTitle">Smart Campus Room Availability</h3><p data-i18n="projectText">A room-booking availability checker from the software engineering coursework repository.</p><a href="https://github.com/ImMiko06/se-practice" target="_blank" rel="noopener noreferrer" data-i18n="projectLink">View source repository <span aria-hidden="true">↗</span></a><p><span class="tag" data-i18n="projectTag">Web · testing · coursework</span></p></article><article class="panel"><span class="index">02 / NEXT</span><h3 data-i18n="nextTitle">More work, carefully selected</h3><p data-i18n="nextText">Additional projects will appear here after their details and publication permission are confirmed.</p></article></div></section>
+</main>
+<footer id="contact" class="wrap footer"><section><h2 data-i18n="contactTitle">Contact</h2><p data-i18n="contactText">A public contact route will be added only after I choose one.</p></section><section><h2 data-i18n="privacyTitle">Privacy note</h2><p data-i18n="privacyText">This site avoids student IDs, phone numbers, home addresses, grades, and personal documents.</p><p class="small" data-i18n="copyright">Original layout and illustration · 2026</p></section></footer>
+<script src="assets/js/locales.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>

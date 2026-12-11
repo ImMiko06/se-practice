@@ -1,0 +1,12 @@
+flowchart LR
+    Visitor --> Page[Semantic HTML shell]
+    Page --> Navigation[Section navigation]
+    Page --> LanguageControl[Language selector]
+    LanguageControl --> LocaleKK[kk locale data]
+    LanguageControl --> LocaleRU[ru locale data]
+    LanguageControl --> LocaleEN[en locale data]
+    Page --> About[About section: approved facts]
+    Page --> Projects[Project cards: verified entries]
+    Page --> Contact[Approved profile link + privacy note]
+    Styles[Responsive CSS] --> Page
+    Script[Accessible navigation and language logic] --> Page
