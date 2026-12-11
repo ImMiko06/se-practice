@@ -37,4 +37,7 @@ describe('SIS 06 common contract T1-T8', () => {
   it('T8 duration limit takes precedence over crossing 24:00', () => {
     expect(checkAvailability(input('23:00', 121)).reasonCode).toBe('too_long');
   });
+  it('T9 a blocked room is unavailable', () => {
+    expect(checkAvailability(input('11:30', 60, true)).reasonCode).toBe('room_blocked');
+  });
 });
