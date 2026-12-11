@@ -14,7 +14,7 @@ export type AvailabilityResult = { isAvailable: boolean; reasonCode: ReasonCode;
 const messages: Record<ReasonCode, string> = {
   invalid_time: 'Enter a valid start time and a positive whole-minute duration that ends by 24:00.',
   past_time: 'Choose a start time later than now.',
-  too_long: 'A booking can last at most 120 minutes.',
+  too_long: 'The requested booking exceeds the 120-minute limit.',
   room_blocked: 'Room A-101 is blocked.',
   overlap: 'The requested time overlaps an existing booking.',
   available: 'Room A-101 is available for the requested time.',
@@ -27,7 +27,13 @@ export function checkAvailability(input: AvailabilityInput, bookings: readonly B
     return { isAvailable: false, reasonCode: 'invalid_time', message: messages.invalid_time };
   }
   if (start <= now) return { isAvailable: false, reasonCode: 'past_time', message: messages.past_time };
-  if (input.durationMinutes > 120) return { isAvailable: false, reasonCode: 'too_long', message: messages.too_long };
+  if (input.durationMinutes > 120) {
+    return {
+      isAvailable: false,
+      reasonCode: 'too_long',
+      message: `The requested ${input.durationMinutes}-minute booking exceeds the 120-minute limit. Choose a shorter duration and try again.`,
+    };
+  }
   if (input.roomBlocked) return { isAvailable: false, reasonCode: 'room_blocked', message: messages.room_blocked };
 
   const end = start + input.durationMinutes;
