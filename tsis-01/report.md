@@ -111,7 +111,7 @@ The commit you pushed for each checkpoint, and what changed since the previous o
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
 | CP1 Requirements | 2026-12-11 | ae0330d | Public-content preferences requested | Draft requirements and privacy inventory started; student review required |
-| CP2 Design | pending | pending | — | Not started |
+| CP2 Design | 2026-12-11 | 55b89a0 | — | Draft sitemap, wireframes and Mermaid diagrams; proposed decisions require student approval |
 | CP3 Prototype | pending | pending | — | Not started |
 | CP4 Quality | pending | pending | — | Not started |
 | CP5 Launch | pending | pending | — | Not started |
@@ -416,6 +416,7 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
      lang/kk.json, ru.json and en.json made ..." -->
 
 <!-- Write your reflection below this line -->
+
 
 
 
