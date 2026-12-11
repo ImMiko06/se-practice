@@ -1,0 +1,12 @@
+SIS 06 Room Availability,,,,,,,,,
+,,,,,,,,,
+Case,Category,Now,Start,Duration minutes,Blocked,Available,Reason code,Message,Fixed bookings (unchanged)
+T1,normal,9:00,11:30,60,FALSE,TRUE,available,Room A-101 is available.,B1 10:00-11:00; B2 14:00-15:00
+T2,boundary,9:00,11:30,120,FALSE,TRUE,available,Room A-101 is available.,B1 10:00-11:00; B2 14:00-15:00
+T3,boundary,9:00,11:30,121,FALSE,FALSE,too_long,The requested 121-minute booking exceeds the 120-minute limit. Choose a shorter duration and try again.,B1 10:00-11:00; B2 14:00-15:00
+T4,invalid,9:00,11:30,0,FALSE,FALSE,invalid_time,Enter a valid start time and positive whole-minute duration ending by 24:00.,B1 10:00-11:00; B2 14:00-15:00
+T5,invalid,9:00,23:30,60,FALSE,FALSE,invalid_time,Enter a valid start time and positive whole-minute duration ending by 24:00.,B1 10:00-11:00; B2 14:00-15:00
+T6,repeated,9:00,11:30,60,FALSE,TRUE,available,Room A-101 is available.,B1 10:00-11:00; B2 14:00-15:00
+T7,error,9:00,10:30,60,FALSE,FALSE,overlap,The request overlaps an existing booking.,B1 10:00-11:00; B2 14:00-15:00
+T8,error,9:00,23:00,121,FALSE,FALSE,too_long,The requested 121-minute booking exceeds the 120-minute limit. Choose a shorter duration and try again.,B1 10:00-11:00; B2 14:00-15:00
+T9,failure,9:00,11:30,60,TRUE,FALSE,room_blocked,Room A-101 is blocked.,B1 10:00-11:00; B2 14:00-15:00
