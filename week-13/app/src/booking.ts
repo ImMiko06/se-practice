@@ -27,7 +27,7 @@ export function checkAvailability(input: AvailabilityInput, bookings: readonly B
     return { isAvailable: false, reasonCode: 'invalid_time', message: messages.invalid_time };
   }
   if (start <= now) return { isAvailable: false, reasonCode: 'past_time', message: messages.past_time };
-  if (input.durationMinutes > 120) return { isAvailable: false, reasonCode: 'too_long', message: messages.too_long };
+  if (input.durationMinutes > 120) return { isAvailable: false, reasonCode: 'too_long', message: `${input.durationMinutes} minutes is too long: a booking can last at most 120 minutes. Choose 120 minutes or less.` };
   if (input.roomBlocked) return { isAvailable: false, reasonCode: 'room_blocked', message: messages.room_blocked };
 
   const end = start + input.durationMinutes;
