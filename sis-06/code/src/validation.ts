@@ -20,5 +20,5 @@ export function hasValidTimeAndDuration(input: AvailabilityInput): boolean {
   if (start === null || now === null || !Number.isInteger(input.durationMinutes) || input.durationMinutes <= 0) {
     return false;
   }
-  return start + input.durationMinutes <= 24 * 60;
+  return true;
 }

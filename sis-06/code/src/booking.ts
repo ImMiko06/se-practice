@@ -34,6 +34,9 @@ export function checkAvailability(input: AvailabilityInput, bookings: readonly B
       message: `The requested ${input.durationMinutes}-minute booking exceeds the 120-minute limit. Choose a shorter duration and try again.`,
     };
   }
+  if (start + input.durationMinutes > 24 * 60) {
+    return { isAvailable: false, reasonCode: 'invalid_time', message: messages.invalid_time };
+  }
   if (input.roomBlocked) return { isAvailable: false, reasonCode: 'room_blocked', message: messages.room_blocked };
 
   const end = start + input.durationMinutes;
