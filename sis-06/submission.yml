@@ -1,0 +1,52 @@
+schema: 1
+assignment: "sis-06"
+
+student:
+  name: "Yelemes Meyirzhan"
+  student_id: "24B031740"
+  group: "Monday 16:00-19:00"
+  github: "ImMiko06"
+
+assistant:
+  tool: "ChatGPT in Codex desktop"
+  model: "GPT-6"
+
+app:
+  name: "Smart Campus Room Availability Checker"
+  language: "typescript"
+  lowcode_platform: "Google Sheets"
+  starting_version: "cf2a0b6"
+
+counts:
+  test_cases: 9
+  code_pass: 9
+  lowcode_pass: 9
+  findings: 5
+  findings_confirmed: 2
+  fixes: 2
+  exchanges: 2
+
+decision:
+  selected: "code-based"
+  release: "ready-with-conditions"
+
+checker:
+  pass: 20
+  fail: 2
+  error: 0
+  commit: "32770b0"
+  known_fails: [L13, L16]
+
+review_findings:
+  - "finding 1: baseline booking.ts returned generic feedback for T3; fixed with dynamic 121-minute guidance"
+  - "finding 2: baseline validation.ts masked T8 as invalid_time; corrected precedence and reran T1-T9"
+  - "T6: repeated checks leave BOOKINGS B1 and B2 unchanged in Vitest and the sheet"
+
+honesty:
+  tests_written_first: "yes"
+  review_was_read_only: "yes"
+  simulated_never_passed: "yes"
+  only_own_systems_tested: "yes"
+  runs_unedited: "yes"
+  no_secrets_or_personal_data: "yes"
+  ai_usage_disclosed: "yes"
