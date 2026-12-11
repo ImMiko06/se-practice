@@ -21,6 +21,14 @@ describe('Smart Campus Week 12 contract', () => {
   it('T5 SC2 SC6: 121 minutes is too_long', () => {
     expect(checkAvailability(input('11:30', 121))).toMatchObject({ isAvailable: false, reasonCode: 'too_long' });
   });
+  it('C3: 121 minutes is too_long and explains the limit and next step', () => {
+    const result = checkAvailability(input('11:30', 121));
+    expect(result.reasonCode).toBe('too_long');
+    expect(result.message).toBe('121 minutes is too long: a booking can last at most 120 minutes. Choose 120 minutes or less.');
+  });
+  it('C2: 120 minutes remains available after the feedback change', () => {
+    expect(checkAvailability(input('11:30', 120)).reasonCode).toBe('available');
+  });
   it('T6 SC1 SC6: start at 08:00 is past_time', () => {
     expect(checkAvailability(input('08:00', 30))).toMatchObject({ isAvailable: false, reasonCode: 'past_time' });
   });
