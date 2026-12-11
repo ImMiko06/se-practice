@@ -112,7 +112,7 @@ The commit you pushed for each checkpoint, and what changed since the previous o
 | CP1 Requirements | 2026-12-11 | e5d33d2 | Public-content preferences requested | Draft requirements and privacy inventory started; student review required |
 | CP2 Design | 2026-12-11 | 55b89a0 | — | Draft sitemap, wireframes and Mermaid diagrams; proposed decisions require student approval |
 | CP3 Prototype | 2026-12-11 | 99446b3 | — | First one-file AI output committed unchanged; later cleanup is separate |
-| CP4 Quality | 2026-12-11 | pending | — | Local checks run; translations, human test and hosted checks remain incomplete |
+| CP4 Quality | 2026-12-11 | 5ff8683 | — | Local code, source checks and draft report committed; student review and external checks remain incomplete |
 | CP5 Launch | pending | pending | — | Not started |
 
 ---
@@ -399,7 +399,7 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 | --- | --- |
 | A1 | Only one draft exchange is present; the required six phase-specific, complete, student-evaluated exchanges are absent. |
 | E1, E2 | There are no real launch screenshots or per-language screenshots. |
-| L4 | CP4/CP5 final checkpoint hashes are not recorded; CP5 launch has not happened. |
+| L4 | CP5 launch checkpoint has not happened; no public URL, launch hash, tag, or launch date exists. |
 | L11 | No classmate performed the user test. |
 | L14 | No public HTTPS URL, release commit or tag exists. |
 | L15 | The student's required 400–600-word reflection is not written. |
