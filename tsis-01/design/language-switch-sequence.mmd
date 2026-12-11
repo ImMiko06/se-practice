@@ -1,0 +1,9 @@
+sequenceDiagram
+    actor Visitor
+    participant Page as Portfolio page
+    participant Locale as Locale data
+    Visitor->>Page: Select language and section
+    Page->>Locale: Read selected locale keys
+    Locale-->>Page: Navigation, content, messages, metadata
+    Page->>Page: Update text and html lang; preserve section id
+    Page-->>Visitor: Same section in selected language

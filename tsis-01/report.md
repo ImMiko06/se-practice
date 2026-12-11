@@ -164,50 +164,52 @@ No contact detail is approved yet. Proposed option: link to the student's GitHub
 ### 4.1 Sitemap and wireframes
 
 ```text
-(paste here)
+Home / Portfolio
+├── About (approved short biography and education)
+├── Selected work (verified project cards)
+└── Contact and privacy note (approved professional link only)
+Language switch: kk / ru / en, available on the page header
 ```
 
 | Wireframe | File in `design/` |
 | --- | --- |
-| Desktop | |
-| Mobile | |
+| Desktop | `wireframe-desktop.svg` |
+| Mobile | `wireframe-mobile.svg` |
 
 ### 4.2 Diagrams
 
 | Diagram | Kind | File in `design/` |
 | --- | --- | --- |
-| Behaviour | use-case or sequence | |
-| Structure | component or class | |
+| Behaviour | sequence | `language-switch-sequence.mmd` |
+| Structure | component | `portfolio-components.mmd` |
 
 ### 4.3 Architecture
 
 | | |
 | --- | --- |
-| Page or component structure | |
-| Navigation | |
-| Language switching | |
-| Storage | |
+| Page or component structure | Single static page with header/navigation, About, selected work, contact/privacy footer; locale dictionaries are separated from markup. |
+| Navigation | In-page anchors with a mobile menu that can be used by keyboard and pointer. |
+| Language switching | One selector swaps locale strings, document `lang`, and metadata while retaining the current section. |
+| Storage | Static files only; no visitor data, cookies, database, analytics, or form submissions. Language preference may use localStorage only if implemented and tested; otherwise it remains in memory. |
 
 ### 4.4 Design decisions
 
-At least two.
+These are assistant-proposed choices and must be reviewed by the student before CP2 is accepted.
 
 | # | Decision | Alternative considered | Trade-off |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
+| 1 | One static page with section anchors | Separate HTML page per section | Simpler free static hosting and same-section language switching; page may become long |
+| 2 | Locale dictionaries plus a language selector | Duplicate page markup per language | Avoids duplicated layout; requires careful translation-key completeness |
 
 ### 4.5 Reused components
 
-A template, a CSS framework, an icon set, a font, a library. Write `none` in the first cell if there
-is none.
+A template, a CSS framework, an icon set, a font, a library. Write `none` in the first cell if there is none.
 
 | Component | Where it is used | Licence |
 | --- | --- | --- |
-| | | |
+| none | Proposed original HTML, CSS and JS only | No third-party component planned |
 
 ---
-
 ## 5. Task 4 — vibe-coded implementation
 
 ### 5.1 The first version
@@ -414,6 +416,7 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
      lang/kk.json, ru.json and en.json made ..." -->
 
 <!-- Write your reflection below this line -->
+
 
 
 
