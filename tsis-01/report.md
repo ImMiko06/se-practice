@@ -11,6 +11,11 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 ## 1. Setup
 
+**Starting point:** 
+ew (new project; the main branch has no personal-site application to copy).
+
+
+
 > **CP1 draft for student review:** This baseline and privacy plan are proposed from the assignment and repository context. Confirm the public content, facts, and choices before CP2. No personal site content is launched by this checkpoint.
 
 | | |
@@ -105,7 +110,7 @@ The commit you pushed for each checkpoint, and what changed since the previous o
 
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
-| CP1 Requirements | 2026-12-11 | pending | Public-content preferences requested | Draft requirements and privacy inventory started; student review required |
+| CP1 Requirements | 2026-12-11 | ae0330d | Public-content preferences requested | Draft requirements and privacy inventory started; student review required |
 | CP2 Design | pending | pending | — | Not started |
 | CP3 Prototype | pending | pending | — | Not started |
 | CP4 Quality | pending | pending | — | Not started |
@@ -409,5 +414,6 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
      lang/kk.json, ru.json and en.json made ..." -->
 
 <!-- Write your reflection below this line -->
+
 
 
