@@ -333,7 +333,10 @@ Create a test-only change on an isolated branch for Issue #13. Use the existing 
 `git log --oneline --graph -n 12` on `week-13`, after the decision:
 
 ```text
+* f3fc6fd week-13: disclose AI-assisted work and review
+* 6d9f764 week-13: record issue triage and C1-C7 evidence
 * 8d1a9c0 week-13: baseline with README and .gitignore
+* 31ad76f Initial commit
 ```
 
 ### 9.4 The evidence trace
@@ -359,7 +362,6 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 | E1–E3 | Real issue-list, before/after UI, and reviewed-PR screenshots are not yet captured. |
 | L1 | No classmate reviewer or reciprocal PR URL has been supplied. |
 | L7 / L8 | Human review received and review given are incomplete; no names, comments, answers, or decisions have been invented. |
-| L11 | The merge gate is NO MERGE; checker expects the exact verdict and a three-line log, which will be recorded after remaining worksheet commits. |
 | L13 | The required personal reflection must be written by the student in their own words; it remains blank. |
 
 ---
